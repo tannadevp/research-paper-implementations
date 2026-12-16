@@ -1,0 +1,101 @@
+[
+  {
+    "workers": 50,
+    "method": "Synchronous SGD",
+    "budget": 450,
+    "gap": 0.003083088889961893,
+    "se": 3.4419362533613334e-06,
+    "trials": 8,
+    "reached_target": 0,
+    "mean_curve_crossing": null,
+    "median_crossing_among_hits": null
+  },
+  {
+    "workers": 50,
+    "method": "Inkheart SGD",
+    "budget": 450,
+    "gap": 2.3247995981321223e-05,
+    "se": 1.8406551032297211e-06,
+    "trials": 8,
+    "reached_target": 8,
+    "mean_curve_crossing": 357,
+    "median_crossing_among_hits": 353.0
+  },
+  {
+    "workers": 50,
+    "method": "M4",
+    "budget": 450,
+    "gap": 5.299418304610204e-05,
+    "se": 7.96129072252155e-06,
+    "trials": 8,
+    "reached_target": 8,
+    "mean_curve_crossing": 246,
+    "median_crossing_among_hits": 232.0
+  },
+  {
+    "workers": 100,
+    "method": "Synchronous SGD",
+    "budget": 450,
+    "gap": 0.0030834698871444297,
+    "se": 1.5869701552344226e-06,
+    "trials": 8,
+    "reached_target": 0,
+    "mean_curve_crossing": null,
+    "median_crossing_among_hits": null
+  },
+  {
+    "workers": 100,
+    "method": "Inkheart SGD",
+    "budget": 450,
+    "gap": 2.7742060045288582e-05,
+    "se": 2.132708542909711e-06,
+    "trials": 8,
+    "reached_target": 8,
+    "mean_curve_crossing": 383,
+    "median_crossing_among_hits": 381.66666666666663
+  },
+  {
+    "workers": 100,
+    "method": "M4",
+    "budget": 450,
+    "gap": 2.561730241605781e-05,
+    "se": 4.430071531864925e-06,
+    "trials": 8,
+    "reached_target": 8,
+    "mean_curve_crossing": 226,
+    "median_crossing_among_hits": 224.66666666666669
+  },
+  {
+    "workers": 300,
+    "method": "Synchronous SGD",
+    "budget": 225,
+    "gap": 0.029870891961547803,
+    "se": 4.5667398464626635e-06,
+    "trials": 8,
+    "reached_target": 0,
+    "mean_curve_crossing": null,
+    "median_crossing_among_hits": null
+  },
+  {
+    "workers": 300,
+    "method": "Inkheart SGD",
+    "budget": 225,
+    "gap": 3.958722954861418e-05,
+    "se": 1.3067005407501826e-05,
+    "trials": 8,
+    "reached_target": 8,
+    "mean_curve_crossing": 187,
+    "median_crossing_among_hits": 186.5
+  },
+  {
+    "workers": 300,
+    "method": "M4",
+    "budget": 225,
+    "gap": 8.291610629027712e-05,
+    "se": 2.3719989064284535e-05,
+    "trials": 8,
+    "reached_target": 8,
+    "mean_curve_crossing": 180,
+    "median_crossing_among_hits": 134.08333333333331
+  }
+]

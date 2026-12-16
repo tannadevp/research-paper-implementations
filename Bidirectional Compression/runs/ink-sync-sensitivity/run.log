@@ -1,0 +1,51 @@
+{"workers": [50, 100, 300], "trials": 4, "seed": 20261208, "start": 1.0, "ink_probability": 0.05, "free_m4_initial_upload": false, "dimension": 300, "small_eigenvalue": 0.01, "component_noise_sd": 0.001, "h": 0, "kappa": 0.0033333333333333335, "tau": 0.0033333333333333335, "m4_eta": 0.6, "batch": 1, "m4_initial_batch": 1, "budgets": {"50": 450, "100": 450, "300": 225}, "inkheart": {"50": [1.0, 100], "100": [0.5, 50], "300": [1.0, 50]}, "m4": {"50": [2.0, 100], "100": [2.0, 100], "300": [2.0, 50]}, "baseline_step": 1.0, "python": "3.11.0", "numpy": "2.4.6", "matplotlib": "3.11.2"}
+PASS: two-worker update and quadratic loss agree with hand calculation.
+PASS: Rand-K is unbiased across all six size-two masks. K=d is identity.
+PASS: full vectors cost 2 simulated seconds per round. Two 100-value messages cost 2/3.
+PASS: Rand-K support and scaling, Inkheart branches, M4 branches and momentum.
+50 workers, Synchronous SGD, seed 20261208: 225 steps, terminal gap 0.00815859
+50 workers, Synchronous SGD, seed 20261209: 225 steps, terminal gap 0.00815003
+50 workers, Synchronous SGD, seed 20261210: 225 steps, terminal gap 0.00813918
+50 workers, Synchronous SGD, seed 20261211: 225 steps, terminal gap 0.00815781
+50 workers, Inkheart SGD, seed 20261208: 637 steps, terminal gap 0.000487498
+50 workers, Inkheart SGD, seed 20261209: 641 steps, terminal gap 2.55605
+50 workers, Inkheart SGD, seed 20261210: 644 steps, terminal gap 0.0312962
+50 workers, Inkheart SGD, seed 20261211: 647 steps, terminal gap 1.30149
+50 workers, M4, seed 20261208: 399 steps, terminal gap 2.8442e-05
+50 workers, M4, seed 20261209: 405 steps, terminal gap 6.7154e-05
+50 workers, M4, seed 20261210: 397 steps, terminal gap 8.07784e-05
+50 workers, M4, seed 20261211: 396 steps, terminal gap 5.72447e-05
+100 workers, Synchronous SGD, seed 20261208: 225 steps, terminal gap 0.00813058
+100 workers, Synchronous SGD, seed 20261209: 225 steps, terminal gap 0.00814686
+100 workers, Synchronous SGD, seed 20261210: 225 steps, terminal gap 0.00814592
+100 workers, Synchronous SGD, seed 20261211: 225 steps, terminal gap 0.00814958
+100 workers, Inkheart SGD, seed 20261208: 1205 steps, terminal gap 9.37487e-05
+100 workers, Inkheart SGD, seed 20261209: 1227 steps, terminal gap 1.22901e-05
+100 workers, Inkheart SGD, seed 20261210: 1187 steps, terminal gap 1.05524e-05
+100 workers, Inkheart SGD, seed 20261211: 1207 steps, terminal gap 2.03734e-05
+100 workers, M4, seed 20261208: 409 steps, terminal gap 2.29351e-05
+100 workers, M4, seed 20261209: 403 steps, terminal gap 1.86921e-05
+100 workers, M4, seed 20261210: 412 steps, terminal gap 2.22428e-05
+100 workers, M4, seed 20261211: 397 steps, terminal gap 2.39541e-05
+300 workers, Synchronous SGD, seed 20261208: 112 steps, terminal gap 0.0789447
+300 workers, Synchronous SGD, seed 20261209: 112 steps, terminal gap 0.078938
+300 workers, Synchronous SGD, seed 20261210: 112 steps, terminal gap 0.0789331
+300 workers, Synchronous SGD, seed 20261211: 112 steps, terminal gap 0.0789567
+300 workers, Inkheart SGD, seed 20261208: 625 steps, terminal gap 7.38889e+08
+300 workers, Inkheart SGD, seed 20261209: 607 steps, terminal gap 0.00872657
+300 workers, Inkheart SGD, seed 20261210: 605 steps, terminal gap 0.20452
+300 workers, Inkheart SGD, seed 20261211: 585 steps, terminal gap 2.40187e-05
+300 workers, M4, seed 20261208: 382 steps, terminal gap 5.46232e-05
+300 workers, M4, seed 20261209: 382 steps, terminal gap 0.000112218
+300 workers, M4, seed 20261210: 354 steps, terminal gap 4.81615e-05
+300 workers, M4, seed 20261211: 361 steps, terminal gap 7.96533e-05
+{'workers': 50, 'method': 'Synchronous SGD', 'budget': 450, 'gap': 0.008151401832462043, 'se': 4.509516353549121e-06, 'trials': 4, 'reached_target': 0, 'mean_curve_crossing': None, 'median_crossing_among_hits': None}
+{'workers': 50, 'method': 'Inkheart SGD', 'budget': 450, 'gap': 0.9723309889330243, 'se': 0.6087242594334048, 'trials': 4, 'reached_target': 2, 'mean_curve_crossing': None, 'median_crossing_among_hits': 361.0}
+{'workers': 50, 'method': 'M4', 'budget': 450, 'gap': 5.840477983020559e-05, 'se': 1.1091432677581885e-05, 'trials': 4, 'reached_target': 4, 'mean_curve_crossing': 270, 'median_crossing_among_hits': 266.0}
+{'workers': 100, 'method': 'Synchronous SGD', 'budget': 450, 'gap': 0.008143234015953484, 'se': 4.289634371463286e-06, 'trials': 4, 'reached_target': 0, 'mean_curve_crossing': None, 'median_crossing_among_hits': None}
+{'workers': 100, 'method': 'Inkheart SGD', 'budget': 450, 'gap': 3.424115364473695e-05, 'se': 1.995090348201855e-05, 'trials': 4, 'reached_target': 4, 'mean_curve_crossing': 358, 'median_crossing_among_hits': 338.58333333333337}
+{'workers': 100, 'method': 'M4', 'budget': 450, 'gap': 2.1956007117243418e-05, 'se': 1.1433391483821836e-06, 'trials': 4, 'reached_target': 4, 'mean_curve_crossing': 247, 'median_crossing_among_hits': 246.33333333333331}
+{'workers': 300, 'method': 'Synchronous SGD', 'budget': 225, 'gap': 0.07894311708571597, 'se': 5.104042567132575e-06, 'trials': 4, 'reached_target': 0, 'mean_curve_crossing': None, 'median_crossing_among_hits': None}
+{'workers': 300, 'method': 'Inkheart SGD', 'budget': 225, 'gap': 184722205.4238806, 'se': 184722205.3527903, 'trials': 4, 'reached_target': 2, 'mean_curve_crossing': None, 'median_crossing_among_hits': 192.58333333333331}
+{'workers': 300, 'method': 'M4', 'budget': 225, 'gap': 7.366400949675278e-05, 'se': 1.4535069022193504e-05, 'trials': 4, 'reached_target': 4, 'mean_curve_crossing': 165, 'median_crossing_among_hits': 160.66666666666666}
+PASS: simulation and artifact generation completed.

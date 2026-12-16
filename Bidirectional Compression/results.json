@@ -1,0 +1,230 @@
+{
+  "claim_id": "2605.07795v2/figure-5-top-row",
+  "verdict": "verified",
+  "verdict_scope": "Equal-time advantage at 50, 100 and 300 workers in the low-noise, zero-compute row under the documented simulation settings. Exact crossing times only partially matched.",
+  "reported_source": "Figure 5 plotted coordinates, log-interpolated using figure5_reference.csv",
+  "measured_source": "runs/figure-calibrated/summary.json",
+  "reported": [
+    {
+      "workers": 50,
+      "method": "Synchronous SGD",
+      "budget_simulated_seconds": 450,
+      "endpoint_gap": 0.0035158793790469518,
+      "first_curve_crossing_simulated_seconds": null
+    },
+    {
+      "workers": 50,
+      "method": "Inkheart SGD",
+      "budget_simulated_seconds": 450,
+      "endpoint_gap": 4.9403807364744444e-05,
+      "first_curve_crossing_simulated_seconds": 404.1913048606461
+    },
+    {
+      "workers": 50,
+      "method": "M4",
+      "budget_simulated_seconds": 450,
+      "endpoint_gap": 7.894249041688895e-05,
+      "first_curve_crossing_simulated_seconds": 290.6164364133479
+    },
+    {
+      "workers": 100,
+      "method": "Synchronous SGD",
+      "budget_simulated_seconds": 450,
+      "endpoint_gap": 0.0035591228259720543,
+      "first_curve_crossing_simulated_seconds": null
+    },
+    {
+      "workers": 100,
+      "method": "Inkheart SGD",
+      "budget_simulated_seconds": 450,
+      "endpoint_gap": 4.907588944785082e-05,
+      "first_curve_crossing_simulated_seconds": 401.6450752811512
+    },
+    {
+      "workers": 100,
+      "method": "M4",
+      "budget_simulated_seconds": 450,
+      "endpoint_gap": 2.314341222260434e-05,
+      "first_curve_crossing_simulated_seconds": 279.5780958677594
+    },
+    {
+      "workers": 300,
+      "method": "Synchronous SGD",
+      "budget_simulated_seconds": 225,
+      "endpoint_gap": 0.02945515403437669,
+      "first_curve_crossing_simulated_seconds": null
+    },
+    {
+      "workers": 300,
+      "method": "Inkheart SGD",
+      "budget_simulated_seconds": 225,
+      "endpoint_gap": 4.500462358249575e-05,
+      "first_curve_crossing_simulated_seconds": 203.79711501084523
+    },
+    {
+      "workers": 300,
+      "method": "M4",
+      "budget_simulated_seconds": 225,
+      "endpoint_gap": 0.00010247571010411534,
+      "first_curve_crossing_simulated_seconds": 148.61896222365237
+    }
+  ],
+  "measured": [
+    {
+      "workers": 50,
+      "method": "Synchronous SGD",
+      "budget": 450,
+      "gap": 0.003083088889961893,
+      "se": 3.4419362533613334e-06,
+      "trials": 8,
+      "reached_target": 0,
+      "mean_curve_crossing": null,
+      "median_crossing_among_hits": null
+    },
+    {
+      "workers": 50,
+      "method": "Inkheart SGD",
+      "budget": 450,
+      "gap": 2.3247995981321223e-05,
+      "se": 1.8406551032297211e-06,
+      "trials": 8,
+      "reached_target": 8,
+      "mean_curve_crossing": 357,
+      "median_crossing_among_hits": 353.0
+    },
+    {
+      "workers": 50,
+      "method": "M4",
+      "budget": 450,
+      "gap": 5.299418304610204e-05,
+      "se": 7.96129072252155e-06,
+      "trials": 8,
+      "reached_target": 8,
+      "mean_curve_crossing": 246,
+      "median_crossing_among_hits": 232.0
+    },
+    {
+      "workers": 100,
+      "method": "Synchronous SGD",
+      "budget": 450,
+      "gap": 0.0030834698871444297,
+      "se": 1.5869701552344226e-06,
+      "trials": 8,
+      "reached_target": 0,
+      "mean_curve_crossing": null,
+      "median_crossing_among_hits": null
+    },
+    {
+      "workers": 100,
+      "method": "Inkheart SGD",
+      "budget": 450,
+      "gap": 2.7742060045288582e-05,
+      "se": 2.132708542909711e-06,
+      "trials": 8,
+      "reached_target": 8,
+      "mean_curve_crossing": 383,
+      "median_crossing_among_hits": 381.66666666666663
+    },
+    {
+      "workers": 100,
+      "method": "M4",
+      "budget": 450,
+      "gap": 2.561730241605781e-05,
+      "se": 4.430071531864925e-06,
+      "trials": 8,
+      "reached_target": 8,
+      "mean_curve_crossing": 226,
+      "median_crossing_among_hits": 224.66666666666669
+    },
+    {
+      "workers": 300,
+      "method": "Synchronous SGD",
+      "budget": 225,
+      "gap": 0.029870891961547803,
+      "se": 4.5667398464626635e-06,
+      "trials": 8,
+      "reached_target": 0,
+      "mean_curve_crossing": null,
+      "median_crossing_among_hits": null
+    },
+    {
+      "workers": 300,
+      "method": "Inkheart SGD",
+      "budget": 225,
+      "gap": 3.958722954861418e-05,
+      "se": 1.3067005407501826e-05,
+      "trials": 8,
+      "reached_target": 8,
+      "mean_curve_crossing": 187,
+      "median_crossing_among_hits": 186.5
+    },
+    {
+      "workers": 300,
+      "method": "M4",
+      "budget": 225,
+      "gap": 8.291610629027712e-05,
+      "se": 2.3719989064284535e-05,
+      "trials": 8,
+      "reached_target": 8,
+      "mean_curve_crossing": 180,
+      "median_crossing_among_hits": 134.08333333333331
+    }
+  ],
+  "ratios": [
+    {
+      "workers": 50,
+      "method": "Inkheart SGD",
+      "baseline_to_compressed_endpoint_gap": 132.61740463302831
+    },
+    {
+      "workers": 50,
+      "method": "M4",
+      "baseline_to_compressed_endpoint_gap": 58.17787373530741
+    },
+    {
+      "workers": 100,
+      "method": "Inkheart SGD",
+      "baseline_to_compressed_endpoint_gap": 111.14783408696765
+    },
+    {
+      "workers": 100,
+      "method": "M4",
+      "baseline_to_compressed_endpoint_gap": 120.36668955477545
+    },
+    {
+      "workers": 300,
+      "method": "Inkheart SGD",
+      "baseline_to_compressed_endpoint_gap": 754.5587883300989
+    },
+    {
+      "workers": 300,
+      "method": "M4",
+      "baseline_to_compressed_endpoint_gap": 360.25439806560854
+    }
+  ],
+  "acceptance_criteria": {
+    "target_objective_gap": 0.0001,
+    "min_baseline_to_compressed_endpoint_gap": 10,
+    "threshold_statistic": "At least one first hit per seed within the recorded budget"
+  },
+  "entrypoint": "reproduce.py",
+  "entrypoint_args": [
+    "--trials",
+    "8",
+    "--seed",
+    "260507795",
+    "--start",
+    "0.5931197766879941",
+    "--low-start",
+    "0.6151203076251974",
+    "--output",
+    "runs/replay-figure-calibrated"
+  ],
+  "hardware": "Local Windows x64 CPU (simulated communication; no GPU)",
+  "runtime_min": null,
+  "runtime_note": "Wall-clock runtime was not recorded. Experiment budgets are simulated seconds.",
+  "environment": {
+    "python": "3.11.0",
+    "lockfile": "uv.lock"
+  }
+}

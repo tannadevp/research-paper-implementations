@@ -1,0 +1,35 @@
+[
+  {
+    "workers": 50,
+    "method": "Synchronous SGD",
+    "budget": 450,
+    "gap": 0.008158588952546742,
+    "se": 0.0,
+    "trials": 1,
+    "reached_target": 0,
+    "mean_curve_crossing": null,
+    "median_crossing_among_hits": null
+  },
+  {
+    "workers": 50,
+    "method": "Inkheart SGD",
+    "budget": 450,
+    "gap": 3.592177918566141e-05,
+    "se": 0.0,
+    "trials": 1,
+    "reached_target": 1,
+    "mean_curve_crossing": 401,
+    "median_crossing_among_hits": 400.6666666666667
+  },
+  {
+    "workers": 50,
+    "method": "M4",
+    "budget": 450,
+    "gap": 2.8442026860544547e-05,
+    "se": 0.0,
+    "trials": 1,
+    "reached_target": 1,
+    "mean_curve_crossing": 255,
+    "median_crossing_among_hits": 254.33333333333334
+  }
+]

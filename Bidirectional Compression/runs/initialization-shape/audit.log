@@ -1,0 +1,4 @@
+initialization-shape, n=50: baseline observed 0.00308410171, expected 0.00308414856
+initialization-shape, n=100: baseline observed 0.00308306053, expected 0.00308302577
+initialization-shape, n=300: baseline observed 0.0298716356, expected 0.0298724094
+PASS: independently checked 29,377 recorded update costs in initialization-shape.

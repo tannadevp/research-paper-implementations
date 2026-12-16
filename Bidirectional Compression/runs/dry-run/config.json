@@ -1,0 +1,16 @@
+{
+  "dimension": 300,
+  "workers": 50,
+  "small_eigenvalue": 0.01,
+  "sigma": 0.001,
+  "step_size": 1.0,
+  "h": 0.0,
+  "tau": 0.0033333333333333335,
+  "kappa": 0.0033333333333333335,
+  "simulated_budget": 450.0,
+  "seed": 20261208,
+  "trials": 3,
+  "initialization": "all ones (dry-run choice)",
+  "python": "3.11.0",
+  "numpy": "2.4.6"
+}

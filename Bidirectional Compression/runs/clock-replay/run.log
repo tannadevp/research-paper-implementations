@@ -1,0 +1,27 @@
+﻿ 50 Synchronous SGD realized        crossing=None endpoint=0.00433573 at 417 s
+ 50 Inkheart SGD    realized        crossing=356.667 endpoint=3.29077e-05 at 417 s
+ 50 M4              realized        crossing=245.667 endpoint=6.69204e-05 at 417 s
+100 Synchronous SGD realized        crossing=None endpoint=0.00416878 at 421 s
+100 Inkheart SGD    realized        crossing=382.5 endpoint=4.56344e-05 at 421 s
+100 M4              realized        crossing=225.667 endpoint=2.29515e-05 at 421 s
+300 Synchronous SGD realized        crossing=None endpoint=0.0323713 at 216 s
+300 Inkheart SGD    realized        crossing=187.0 endpoint=3.06533e-05 at 216 s
+300 M4              realized        crossing=180.0 endpoint=7.6471e-05 at 216 s
+ 50 Synchronous SGD expected        crossing=None endpoint=0.00433573 at 417 s
+ 50 Inkheart SGD    expected        crossing=359.111 endpoint=3.50215e-05 at 417 s
+ 50 M4              expected        crossing=247.667 endpoint=7.39111e-05 at 417 s
+100 Synchronous SGD expected        crossing=None endpoint=0.00416878 at 421 s
+100 Inkheart SGD    expected        crossing=376.833 endpoint=4.17585e-05 at 421 s
+100 M4              expected        crossing=224.333 endpoint=2.4152e-05 at 421 s
+300 Synchronous SGD expected        crossing=None endpoint=0.0323713 at 216 s
+300 Inkheart SGD    expected        crossing=188.417 endpoint=3.52206e-05 at 216 s
+300 M4              expected        crossing=170.278 endpoint=9.05809e-05 at 216 s
+ 50 Synchronous SGD charged-refresh crossing=None endpoint=0.00433573 at 417 s
+ 50 Inkheart SGD    charged-refresh crossing=404.0 endpoint=7.47781e-05 at 417 s
+ 50 M4              charged-refresh crossing=297.0 endpoint=7.68405e-05 at 417 s
+100 Synchronous SGD charged-refresh crossing=None endpoint=0.00416878 at 421 s
+100 Inkheart SGD    charged-refresh crossing=399.0 endpoint=6.61559e-05 at 421 s
+100 M4              charged-refresh crossing=269.0 endpoint=2.54086e-05 at 421 s
+300 Synchronous SGD charged-refresh crossing=None endpoint=0.0323713 at 216 s
+300 Inkheart SGD    charged-refresh crossing=199.5 endpoint=6.38796e-05 at 216 s
+300 M4              charged-refresh crossing=185.667 endpoint=7.61763e-05 at 216 s

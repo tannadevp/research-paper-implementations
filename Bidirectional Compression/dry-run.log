@@ -1,0 +1,9 @@
+{"dimension": 300, "workers": 50, "small_eigenvalue": 0.01, "sigma": 0.001, "step_size": 1.0, "h": 0.0, "tau": 0.0033333333333333335, "kappa": 0.0033333333333333335, "simulated_budget": 450.0, "seed": 20261208, "trials": 3, "initialization": "all ones (dry-run choice)", "python": "3.11.0", "numpy": "2.4.6"}
+PASS: two-worker update and quadratic loss agree with hand calculation.
+PASS: Rand-K is unbiased across all six size-two masks. K=d is identity.
+PASS: full vectors cost 2 simulated seconds per round. Two 100-value messages cost 2/3.
+Trial 0: loss gap 0.00815666 at 450 simulated seconds.
+Trial 1: loss gap 0.00816937 at 450 simulated seconds.
+Trial 2: loss gap 0.00817634 at 450 simulated seconds.
+PASS: noiseless trajectory matched its closed form for all 225 rounds.
+Dry-run mean loss gap: 0.00816746.

@@ -1,0 +1,18 @@
+pilot-50, n=50: baseline observed 0.00815858895, expected 0.00814739081
+PASS: independently checked 1,133 recorded update costs in pilot-50.
+primary, n=50: baseline observed 0.00815248175, expected 0.00814739081
+primary, n=100: baseline observed 0.00814492583, expected 0.00814626802
+primary, n=300: baseline observed 0.0789448008, expected 0.0789490388
+PASS: independently checked 29,291 recorded update costs in primary.
+initialization-sensitivity, n=50: baseline observed 0.00407734214, expected 0.0040748182
+initialization-sensitivity, n=100: baseline observed 0.00407354332, expected 0.00407369541
+initialization-sensitivity, n=300: baseline observed 0.0394735004, expected 0.0394747006
+PASS: independently checked 18,311 recorded update costs in initialization-sensitivity.
+ink-sync-sensitivity, n=50: baseline observed 0.00815140183, expected 0.00814739081
+ink-sync-sensitivity, n=100: baseline observed 0.00814323402, expected 0.00814626802
+ink-sync-sensitivity, n=300: baseline observed 0.0789431171, expected 0.0789490388
+PASS: independently checked 16,762 recorded update costs in ink-sync-sensitivity.
+figure-calibrated, n=50: baseline observed 0.00308308889, expected 0.00308414856
+figure-calibrated, n=100: baseline observed 0.00308346989, expected 0.00308302577
+figure-calibrated, n=300: baseline observed 0.029870892, expected 0.0298724094
+PASS: independently checked 29,377 recorded update costs in figure-calibrated.

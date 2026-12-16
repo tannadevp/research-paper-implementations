@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Does compressing both directions improve distributed SGD? | Figure 5
+      reproduction
+    </title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #28221b;
+        --muted: #655a4c;
+        --rule: #dbcfbf;
+        --beige: #f6f0e6;
+        --accent: #654726;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 1.25rem;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: white;
+        font:
+          18px/1.6 "Times New Roman",
+          Times,
+          serif;
+      }
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      main {
+        width: min(1040px, calc(100% - 3rem));
+        margin: auto;
+        padding: 0 0 4rem;
+      }
+      header {
+        padding: clamp(2.4rem, 6vw, 5rem) 0 1.7rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .paper-label {
+        margin: 0 0 0.7rem;
+        color: var(--muted);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        margin-bottom: 0;
+        font-size: clamp(2.55rem, 6vw, 4.4rem);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 21ch;
+      }
+      h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.05rem;
+      }
+      h3 {
+        font-size: 1.28rem;
+        line-height: 1.22;
+        margin-bottom: 0.45rem;
+      }
+      p {
+        margin-bottom: 1rem;
+        max-width: 88ch;
+        overflow-wrap: break-word;
+      }
+      .claim {
+        background: var(--beige);
+        border-left: 3px solid var(--accent);
+        padding: 1.25rem 1.5rem;
+        margin: 1.55rem 0 1.8rem;
+      }
+      .claim h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        margin: 0 0 0.35rem;
+      }
+      .claim p {
+        margin: 0;
+        font-size: 1.12rem;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 10rem 1fr;
+        gap: 1rem;
+        align-items: start;
+        border-block: 1px solid var(--rule);
+        padding: 1rem 0;
+      }
+      nav strong {
+        color: var(--muted);
+      }
+      nav ol {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem 1.15rem;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        display: inline-block;
+        padding: 0.1rem 0;
+      }
+      section.chapter {
+        padding: 2.15rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .intro {
+        font-size: 1.12rem;
+      }
+      .mechanism {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+        background: var(--beige);
+        margin: 1.4rem 0 1.8rem;
+        padding: 1.1rem 1.3rem;
+      }
+      .mechanism li {
+        position: relative;
+        padding-right: 1rem;
+      }
+      .mechanism li + li {
+        border-left: 1px solid var(--rule);
+        padding-left: 1rem;
+      }
+      .mechanism strong {
+        display: block;
+      }
+      figure {
+        margin: 1.5rem 0 1.75rem;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: white;
+      }
+      figcaption,
+      .note,
+      .sources {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+      figcaption {
+        margin: 0.65rem 0 0;
+        max-width: 89ch;
+      }
+      .explorer {
+        margin: 1.5rem 0 0;
+        padding: 1.25rem 0 0;
+        border-top: 1px solid var(--rule);
+      }
+      .slider-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+      }
+      input[type="range"] {
+        accent-color: var(--accent);
+        width: min(26rem, 100%);
+        min-height: 2rem;
+      }
+      output {
+        display: block;
+        font-variant-numeric: tabular-nums;
+        padding: 0.25rem 0;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 245px;
+        margin: 0.6rem 0;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 1.5rem;
+        border-top: 3px solid #714a28;
+        margin: 0 0.4rem 0.25em 0;
+      }
+      .legend span + span::before {
+        border-top: 3px dashed #3f655c;
+      }
+      .scroll {
+        overflow-x: auto;
+        margin: 1.15rem 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      caption {
+        text-align: left;
+        padding: 0 0 0.6rem;
+        font-weight: 700;
+      }
+      th,
+      td {
+        padding: 0.55rem 0.72rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      thead {
+        background: var(--beige);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .run-list {
+        padding-left: 1.45rem;
+        margin: 1rem 0 1.6rem;
+      }
+      .run-list li {
+        padding: 0 0 0.8rem 0.25rem;
+        margin: 0 0 0.8rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .run-list h3 {
+        margin-bottom: 0.22rem;
+      }
+      .run-list p {
+        margin-bottom: 0.32rem;
+      }
+      details {
+        padding: 0.65rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+      }
+      details ul {
+        padding-left: 1.35rem;
+      }
+      .gaps {
+        margin: 0;
+      }
+      .gaps dt {
+        font-size: 1.19rem;
+        font-weight: 700;
+      }
+      .gaps dd {
+        margin: 0.2rem 0 1.1rem;
+        max-width: 78ch;
+      }
+      .verdict {
+        background: var(--beige);
+        padding: 1rem 1.25rem;
+      }
+      .verdict p:last-child {
+        margin-bottom: 0;
+      }
+      .file-list {
+        padding-left: 1.3rem;
+      }
+      code {
+        overflow-wrap: anywhere;
+        font-size: 0.85em;
+      }
+      @media (max-width: 680px) {
+        main {
+          width: calc(100% - 1.8rem);
+        }
+        nav {
+          grid-template-columns: 1fr;
+          gap: 0.4rem;
+        }
+        nav ol {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .mechanism {
+          grid-template-columns: 1fr;
+          gap: 0.65rem;
+        }
+        .mechanism li + li {
+          border-left: 0;
+          padding-left: 0;
+          border-top: 1px solid var(--rule);
+          padding-top: 0.65rem;
+        }
+        .claim {
+          padding: 1rem;
+        }
+      }
+      @media print {
+        main {
+          width: 100%;
+          padding: 0;
+        }
+        nav,
+        .slider-row {
+          display: none;
+        }
+        figure,
+        table,
+        .verdict {
+          break-inside: avoid;
+        }
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+        align-items: start;
+        margin: 1.25rem 0;
+      }
+      .pair figure {
+        margin: 0;
+      }
+      .pair img {
+        width: 100%;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 0.65rem 1.3rem;
+        margin: 0.8rem 0;
+      }
+      .controls label {
+        display: grid;
+        gap: 0.15rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .controls select {
+        font: inherit;
+        min-height: 2rem;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--rule);
+        max-width: 100%;
+      }
+      .controls output {
+        display: inline;
+        padding: 0;
+      }
+      #chart {
+        height: clamp(245px, 37vw, 340px);
+      }
+      #run-archive li,
+      .file-list li {
+        overflow-wrap: anywhere;
+      }
+      pre {
+        background: var(--beige);
+        padding: 0.8rem 1rem;
+        max-height: 26rem;
+        overflow: auto;
+      }
+      @media (max-width: 760px) {
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top">
+      <header>
+        <p class="paper-label">
+          Bidirectional compression · NeurIPS 2026 reproduction
+        </p>
+        <h1>
+          Does compressing both directions help distributed SGD converge faster?
+        </h1>
+      </header>
+      <section id="claim" class="claim" aria-labelledby="claim-title">
+        <h2 id="claim-title">Claim:</h2>
+        <p>
+          <strong
+            >In the low-noise, zero-compute row of Figure 5, Inkheart SGD and M4
+            reach an objective gap of about 10<sup>−4</sup> at 50, 100 and 300
+            workers. Tuned synchronous SGD has a gap at least ten times larger
+            at the same simulated time.</strong
+          >
+          <a href="https://arxiv.org/html/2605.07795v2#A8.SS1"
+            >Paper, Figure 5</a
+          >
+        </p>
+      </section>
+      <nav aria-label="Report index">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#paper">What the paper says</a></li>
+          <li><a href="#test">What was tested</a></li>
+          <li><a href="#logs">Run history and logs</a></li>
+          <li><a href="#gaps">Gaps and next tests</a></li>
+          <li><a href="#verdict">Final verdict</a></li>
+          <li><a href="#sources">Code and references</a></li>
+        </ol>
+      </nav>
+
+      <section id="paper" class="chapter" aria-labelledby="paper-title">
+        <h2 id="paper-title">What the paper says</h2>
+        <p class="intro">
+          In distributed SGD, workers send gradient information to a server. The
+          server sends model information back. Figure 5 asks whether smaller
+          messages in both directions make more progress before a fixed
+          communication budget runs out.
+        </p>
+        <ol
+          class="mechanism"
+          aria-label="Message exchange and equal-time comparison"
+        >
+          <li>
+            <strong>Workers upload</strong> Synchronous SGD sends a full
+            gradient. The compressed methods usually send a randomly selected
+            subset of coordinates.
+          </li>
+          <li>
+            <strong>The server broadcasts</strong> Synchronous SGD returns a
+            full model. Inkheart and M4 use compressed updates and occasional
+            full refreshes. M4 also tracks smoothed model and gradient
+            estimates.
+          </li>
+          <li>
+            <strong>Compare at equal time</strong> A full upload and broadcast
+            cost two simulated seconds. Smaller messages can buy more updates in
+            the same budget.
+          </li>
+        </ol>
+        <p>
+          The horizontal axis measures simulated communication time. The
+          vertical axis is objective gap on a log scale, so moving down by one
+          decade means the gap is ten times smaller. The top row sets gradient
+          computation time to zero and uses gradient-noise standard deviation
+          0.001.
+        </p>
+        <figure>
+          <img
+            src="paper-figure-5-top.png"
+            width="1628"
+            height="340"
+            alt="Top row of Figure 5, showing synchronous SGD, Inkheart SGD and M4 at 50, 100 and 300 workers with zero computation time."
+          />
+          <figcaption>
+            <strong>Published result.</strong> The top row of Figure 5, cropped
+            from the paper. Worker count increases from left to right.
+            <a href="https://arxiv.org/html/2605.07795v2#A8.SS1"
+              >Figure 5 and Appendix H.1</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="test" class="chapter" aria-labelledby="test-title">
+        <h2 id="test-title">What was tested</h2>
+        <p>
+          The CPU simulator uses a 300-dimensional quadratic with two blocks of
+          150 coordinates and curvatures 1 and 0.01. Each worker receives
+          independent Gaussian gradient noise. Rand-K sizes and step sizes
+          follow the figure legends. The realized communication clock charges
+          each completed update for its actual uplink and downlink coordinates
+          and includes M4’s initial full upload.
+        </p>
+        <p>
+          Two eight-seed comparisons use an all-ones start and a shared
+          figure-calibrated start. Calibration inferred the initial energy in
+          each block from two plotted 50-worker synchronous SGD points. The 100-
+          and 300-worker endpoints and all compressed trajectories were outside
+          the calibration inputs. Paper values come from plotted vector
+          coordinates.
+        </p>
+        <div class="pair">
+          <figure>
+            <img
+              src="runs/primary/curves.png"
+              loading="lazy"
+              alt="Reproduced convergence with an all-ones starting vector across the three worker counts."
+            />
+            <figcaption>
+              <strong>All-ones start.</strong> The initial gap is 75.75, versus
+              about 26.67 in Figure 5.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="runs/figure-calibrated/curves.png"
+              loading="lazy"
+              alt="Reproduced convergence with figure-calibrated block energies across the three worker counts."
+            />
+            <figcaption>
+              <strong>Figure-calibrated start.</strong> Matched block energies
+              put the initial gap on the paper’s scale. Shading in both graphs
+              is one standard error.
+            </figcaption>
+          </figure>
+        </div>
+        <figure>
+          <img
+            src="figure5-overlay.png"
+            width="1768"
+            height="552"
+            loading="lazy"
+            alt="Overlay of the calibrated reproduction and paper curves by algorithm at 50, 100 and 300 workers."
+          />
+          <figcaption>
+            <strong>Direct comparison at the same time.</strong> Solid lines
+            show reproduced means. Dashed lines show Figure 5 read-offs. Dotted
+            guides mark 10<sup>−4</sup>. The 300-worker M4 curve shows a clear
+            difference in the timing of the first crossing.
+          </figcaption>
+        </figure>
+        <div
+          class="scroll"
+          tabindex="0"
+          aria-label="Scrollable endpoint comparison"
+        >
+          <table>
+            <caption>
+              Mean objective gap at the common endpoint, paper read-off /
+              calibrated run
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Workers</th>
+                <th scope="col">Time</th>
+                <th scope="col">Synchronous SGD</th>
+                <th scope="col">Inkheart</th>
+                <th scope="col">M4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">50</th>
+                <td>450 s</td>
+                <td>0.00352 / 0.00308</td>
+                <td>4.94e−5 / 2.32e−5</td>
+                <td>7.89e−5 / 5.30e−5</td>
+              </tr>
+              <tr>
+                <th scope="row">100</th>
+                <td>450 s</td>
+                <td>0.00356 / 0.00308</td>
+                <td>4.91e−5 / 2.77e−5</td>
+                <td>2.31e−5 / 2.56e−5</td>
+              </tr>
+              <tr>
+                <th scope="row">300</th>
+                <td>225 s</td>
+                <td>0.02946 / 0.02987</td>
+                <td>4.50e−5 / 3.96e−5</td>
+                <td>1.02e−4 / 8.29e−5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Endpoint averages and first crossings answer different questions. A
+          method can cross 10<sup>−4</sup> and rise above it later. The
+          published 300-worker M4 curve is an example.
+        </p>
+        <div class="explorer" id="explorer">
+          <h3>Compare at equal simulated time</h3>
+          <div class="controls">
+            <label
+              >Worker count
+              <select id="workers">
+                <option value="50">50 workers</option>
+                <option value="100">100 workers</option>
+                <option value="300">300 workers</option>
+              </select>
+            </label>
+            <label
+              >Run
+              <select id="run">
+                <option value="figure-calibrated">
+                  Figure-calibrated start
+                </option>
+                <option value="primary">All-ones start</option>
+                <option value="initialization-shape">
+                  Matched block energy, varied coordinates
+                </option>
+                <option value="clock-replay/realized">
+                  Replay · actual costs
+                </option>
+                <option value="clock-replay/expected">
+                  Replay · expected costs
+                </option>
+                <option value="clock-replay/charged-refresh">
+                  Replay · compressed budget plus refresh
+                </option>
+                <option value="initialization-sensitivity">
+                  Uniform scaled start
+                </option>
+                <option value="ink-sync-sensitivity">
+                  Rare Inkheart synchronization
+                </option>
+              </select>
+            </label>
+            <label
+              >Simulated time <output id="time-value" for="time">450 s</output>
+              <input id="time" type="range" min="0" max="450" value="450" />
+            </label>
+          </div>
+          <p id="status" role="status">Loading results…</p>
+          <canvas
+            id="chart"
+            role="img"
+            aria-label="Log objective gap against simulated time"
+          ></canvas>
+          <div
+            class="scroll"
+            tabindex="0"
+            aria-label="Interactive objective gap comparison"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Reproduced mean gap</th>
+                  <th>Approximate paper gap</th>
+                </tr>
+              </thead>
+              <tbody id="values"></tbody>
+            </table>
+          </div>
+          <p>
+            <small
+              >Solid curves show the reproduced mean over seeds, dashed curves
+              trace the paper’s plotted lines, and the horizontal guide marks
+              10⁻⁴. Paper values between plotted vertices are interpolated on
+              the log scale. The table uses the last completed update at the
+              selected time.</small
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="logs" class="chapter" aria-labelledby="logs-title">
+        <h2 id="logs-title">Run history and logs</h2>
+        <ol class="run-list">
+          <li>
+            <h3>Check the analytical baseline</h3>
+            <p>
+              The objective, Rand-K scaling, and compressed and full update
+              branches passed hand checks. The three-seed dry baseline ended
+              near 0.00817 at 450 seconds versus about 0.00352 in the paper. The
+              mismatch made initialization an explicit test variable.
+            </p>
+            <a href="dry-run.log">Dry-run log</a>
+          </li>
+          <li>
+            <h3>Scale from the 50-worker pilot to eight seeds</h3>
+            <p>
+              The pilot exercised all three optimizers. The eight-seed all-ones
+              run then found first hits of 10<sup>−4</sup> for both compressed
+              methods at all worker counts, despite the starting-gap mismatch.
+            </p>
+            <a href="runs/pilot-50/run.log">Pilot log</a> ·
+            <a href="runs/primary/run.log">All-ones run log</a>
+          </li>
+          <li>
+            <h3>Test initialization and full-sync sensitivity</h3>
+            <p>
+              A uniform scaled start tested whether smaller initial energy
+              brought the baseline closer. With Inkheart full-sync probability
+              0.05, only two of four seeds hit the target at 50 and 300 workers.
+              The 300-worker terminal average was about 1.85 × 10<sup>8</sup>,
+              dominated by a large finite loss. All trajectories remain in the
+              archive.
+            </p>
+            <a href="runs/initialization-sensitivity/run.log"
+              >Scaled-start log</a
+            >
+            · <a href="runs/ink-sync-sensitivity/run.log">Rare-sync log</a>
+          </li>
+          <li>
+            <h3>Match the displayed starting scale</h3>
+            <p>
+              The calibrated eight-seed run matched the inferred block energies.
+              A second run varied individual coordinates while preserving those
+              energies. Across the six compressed-method mean crossings, the
+              matched-shape run moved one by one second and left five unchanged
+              to whole-second precision.
+            </p>
+            <a href="runs/figure-calibrated/run.log">Calibrated run log</a> ·
+            <a href="runs/initialization-shape/run.log">Matched-shape log</a>
+          </li>
+          <li>
+            <h3>Audit update costs and replay the clock</h3>
+            <p>
+              The audit checked 94,874 original update costs and 29,377
+              additional matched-shape costs. Replaying identical iterates under
+              a clock that charges the compressed budget plus the refresh cost
+              brought five of six crossings closer to the plot. The
+              realized-cost clock remains the basis for the primary comparison.
+            </p>
+            <a href="results-audit.log">Independent audit</a> ·
+            <a href="runs/initialization-shape/audit.log">Shape audit</a> ·
+            <a href="runs/clock-replay/run.log">Replay log</a>
+          </li>
+        </ol>
+        <div id="clock-table"></div>
+        <h3>Full experiment archive</h3>
+        <p>
+          Expand a run for its plot, settings, endpoints, individual outcomes,
+          and original logs. The CSV links contain the saved per-update
+          trajectories.
+        </p>
+        <div id="run-archive"></div>
+        <div id="audit-logs"></div>
+      </section>
+
+      <section id="gaps" class="chapter" aria-labelledby="gaps-title">
+        <h2 id="gaps-title">Gaps and next tests</h2>
+        <dl class="gaps">
+          <dt>The original starting vector is unspecified.</dt>
+          <dd>
+            Two plotted points determine the calibrated block energies under the
+            documented model. Recovering the original vector would allow a
+            direct comparison of early trajectories.
+          </dd>
+          <dt>
+            The experimental Inkheart synchronization rate is unspecified.
+          </dt>
+          <dd>
+            The simulator uses K/d. The rare-sync run demonstrates sensitivity
+            under a documented alternative. An author-provided setting would
+            allow a matched replay and a stability sweep near the original rate.
+          </dd>
+          <dt>The plot clock remains unconfirmed.</dt>
+          <dd>
+            The exploratory charged-refresh clock matches five of six crossings
+            to about 11 seconds or less if the figure plots every 20 rounds. At
+            300 workers, M4 still crosses around 186 seconds versus 149 in the
+            plot. Saved author timestamps and refresh events would distinguish
+            the conventions.
+          </dd>
+          <dt>The benchmark covers one row and a simulated clock.</dt>
+          <dd>
+            Higher noise, nonzero gradient computation, and measured network
+            wall time require separate experiments. The current result applies
+            to the low-noise homogeneous quadratic benchmark.
+          </dd>
+        </dl>
+      </section>
+
+      <section id="verdict" class="chapter" aria-labelledby="verdict-title">
+        <h2 id="verdict-title">Final verdict</h2>
+        <div class="verdict">
+          <p>
+            <strong
+              >The equal-time advantage reproduced in the target row.</strong
+            >
+          </p>
+          <p>
+            Both compressed methods reached 10<sup>−4</sup> at least once in all
+            eight seeds at each worker count in both main comparisons. At the
+            calibrated endpoints, the synchronous mean gap was at least 58 times
+            larger than either compressed mean. The exact published trajectories
+            and crossing times remain partially matched.
+          </p>
+        </div>
+      </section>
+
+      <section id="sources" class="chapter" aria-labelledby="sources-title">
+        <h2 id="sources-title">Source code and references</h2>
+        <p>
+          The open artifact is a CPU simulator for comparing synchronous SGD,
+          Inkheart and M4 at equal simulated communication time. It saves
+          transmitted coordinate counts, trajectories, and thresholds. The
+          independent audit checks the message accounting and the synchronous
+          baseline.
+        </p>
+        <p>
+          <a href="README.md#open-artifact"
+            >Simulator card and replay commands</a
+          >
+          · <a href="runs/pilot-50/summary.json">Example result</a> ·
+          <a href="results.json">Machine-readable results</a> &middot; <a href="uv.lock">Environment lock</a> &middot; <a href="figure5_reference.csv">Digitized Figure 5 curves</a> ·
+          <a href="https://arxiv.org/html/2605.07795v2#A8.SS1"
+            >Begunov and Tyurin, Figure 5 and Appendix H.1</a
+          >
+        </p>
+        <div id="source-code"></div>
+        <a href="#top">Back to top</a>
+      </section>
+    </main>
+    <script src="report-data.js"></script>
+    <script>
+      const methods = ["Synchronous SGD", "Inkheart SGD", "M4"];
+      const colors = ["#365f91", "#a23a31", "#a36812"];
+      const workers = document.querySelector("#workers");
+      const run = document.querySelector("#run");
+      const time = document.querySelector("#time");
+      const timeValue = document.querySelector("#time-value");
+      const canvas = document.querySelector("#chart");
+      const status = document.querySelector("#status");
+      const values = document.querySelector("#values");
+      let selection;
+      let request = 0;
+
+      const report = window.experimentReport;
+      function readCurves(path) {
+        const text = report?.files[path];
+        if (text === undefined)
+          throw new Error("Missing local report data for " + path);
+        const result = new Map();
+        for (const line of text.trim().split(/\r?\n/).slice(1)) {
+          const [n, method, t, gap] = line.split(",");
+          const key = n + method;
+          if (!result.has(key)) result.set(key, []);
+          result.get(key).push([Number(t), Number(gap)]);
+        }
+        return result;
+      }
+
+      function paperAt(points, t) {
+        const i = points.findIndex(([x]) => x >= t);
+        if (i <= 0) return points[i === 0 ? 0 : points.length - 1][1];
+        const [a, y] = points[i - 1],
+          [b, z] = points[i];
+        return Math.exp(
+          Math.log(y) + ((Math.log(z) - Math.log(y)) * (t - a)) / (b - a),
+        );
+      }
+
+      function draw() {
+        if (!selection) return;
+        const { live, paper, budget } = selection;
+        const t = Number(time.value);
+        timeValue.value = t + " s";
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(ratio, ratio);
+        ctx.font = "14px Times New Roman";
+        const logs = [...live, ...paper].flatMap((curve) =>
+          curve.map(([, y]) => Math.log10(y)),
+        );
+        const low = Math.floor(Math.min(-4, ...logs));
+        const high = Math.ceil(Math.max(-3, ...logs));
+        const x = (s) => 49 + (s / budget) * (width - 64);
+        const y = (gap) =>
+          15 + ((high - Math.log10(gap)) / (high - low)) * (height - 44);
+        ctx.fillStyle = "#415756";
+        for (
+          let k = low;
+          k <= high;
+          k += Math.max(1, Math.ceil((high - low) / 8))
+        ) {
+          ctx.strokeStyle = "#d9dfd8";
+          ctx.beginPath();
+          ctx.moveTo(x(0), y(10 ** k));
+          ctx.lineTo(x(budget), y(10 ** k));
+          ctx.stroke();
+          ctx.fillText("1e" + k, 6, y(10 ** k) + 4);
+        }
+        ctx.strokeStyle = "#707b74";
+        ctx.setLineDash([2, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x(0), y(1e-4));
+        ctx.lineTo(x(budget), y(1e-4));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(x(t), 15);
+        ctx.lineTo(x(t), height - 29);
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillText("0", x(0), height - 7);
+        ctx.fillText(budget + " s", x(budget) - 9, height - 7);
+        values.replaceChildren();
+        methods.forEach((method, i) => {
+          const referenceCurve = [
+            ...paper[i].filter(([s]) => s < budget),
+            [budget, paperAt(paper[i], budget)],
+          ];
+          for (const [curve, dash] of [
+            [live[i], []],
+            [referenceCurve, [5, 4]],
+          ]) {
+            ctx.strokeStyle = colors[i];
+            ctx.lineWidth = 2;
+            ctx.setLineDash(dash);
+            ctx.beginPath();
+            curve.forEach(([s, gap], j) => {
+              if (s > budget) return;
+              if (j) ctx.lineTo(x(s), y(gap));
+              else ctx.moveTo(x(s), y(gap));
+            });
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          const row = values.insertRow();
+          const name = row.insertCell();
+          name.style.color = colors[i];
+          name.textContent = method;
+          row.insertCell().textContent = live[i][t][1].toExponential(3);
+          row.insertCell().textContent = paperAt(paper[i], t).toExponential(3);
+        });
+      }
+
+      const reference = Promise.resolve().then(() =>
+        readCurves("figure5_reference.csv"),
+      );
+      async function load() {
+        const id = ++request;
+        status.hidden = false;
+        status.textContent = "Loading results…";
+        try {
+          const [means, source] = await Promise.all([
+            readCurves("runs/" + run.value + "/mean_curves.csv"),
+            reference,
+          ]);
+          if (id !== request) return;
+          const live = methods.map((method) =>
+            means.get(workers.value + method),
+          );
+          const paper = methods.map((method) =>
+            source.get(workers.value + method),
+          );
+          if ([...live, ...paper].some((curve) => !curve?.length))
+            throw new Error("A curve is missing.");
+          const budget = live[0].length - 1;
+          const atEnd = Number(time.value) === Number(time.max);
+          selection = { live, paper, budget };
+          time.max = budget;
+          if (atEnd) time.value = budget;
+          status.hidden = true;
+          draw();
+        } catch (error) {
+          if (id !== request) return;
+          selection = undefined;
+          status.textContent = error.message;
+        }
+      }
+      workers.addEventListener("change", load);
+      run.addEventListener("change", load);
+      time.addEventListener("input", draw);
+      window.addEventListener("resize", draw);
+      load();
+
+      function add(parent, tag, text = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        parent.append(node);
+        return node;
+      }
+      function detail(parent, title) {
+        const block = add(parent, "details");
+        add(block, "summary", title);
+        return block;
+      }
+      function link(parent, path) {
+        add(parent, "a", path).href = path;
+      }
+      function table(parent, title, headers, rows) {
+        const grid = add(add(parent, "div"), "table");
+        grid.parentElement.className = "scroll";
+        add(grid, "caption", title);
+        const header = grid.createTHead().insertRow();
+        headers.forEach((label) => {
+          add(header, "th", label).scope = "col";
+        });
+        const body = grid.createTBody();
+        for (const row of rows) {
+          const line = body.insertRow();
+          row.forEach((value) => {
+            line.insertCell().textContent = value ?? "—";
+          });
+        }
+      }
+      function preview(parent, path) {
+        const block = detail(parent, path);
+        link(block, path);
+        add(block, "pre", report.files[path]);
+      }
+      const gap = (value) => Number(value).toExponential(4);
+      function csv(path) {
+        return report.files[path]
+          .trim()
+          .split(/\r?\n/)
+          .slice(1)
+          .map((line) => line.split(","));
+      }
+      function renderArchive() {
+        const archive = document.querySelector("#run-archive");
+        if (!report) {
+          add(
+            archive,
+            "p",
+            "Keep report-data.js beside index.html to load the archive.",
+          );
+          return;
+        }
+        for (const name of [
+          "dry-run",
+          "pilot-50",
+          "primary",
+          "initialization-sensitivity",
+          "ink-sync-sensitivity",
+          "figure-calibrated",
+          "initialization-shape",
+          "clock-replay",
+        ]) {
+          const block = detail(archive, name);
+          const files = report.runs[name];
+          const base = "runs/" + name + "/";
+          const list = add(block, "ul");
+          files.forEach((path) => link(add(list, "li"), path));
+          if (files.includes(base + "curves.png")) {
+            const figure = add(block, "figure");
+            const image = add(figure, "img");
+            image.src = base + "curves.png";
+            image.loading = "lazy";
+            image.alt = "Saved objective-gap graph for " + name;
+            add(
+              figure,
+              "figcaption",
+              name + " · objective gap versus simulated time",
+            );
+          }
+          if (name === "dry-run") {
+            preview(block, "dry-run.log");
+            const last = new Map();
+            csv(base + "baseline.csv").forEach((row) => last.set(row[0], row));
+            table(
+              block,
+              "Dry-run endpoints",
+              ["Trial", "Steps", "Seconds", "Gap"],
+              [...last.values()].map(([seed, step, time, loss]) => [
+                seed,
+                step,
+                time,
+                gap(loss),
+              ]),
+            );
+          } else if (name === "clock-replay") {
+            table(
+              block,
+              "All replay outcomes",
+              [
+                "Workers",
+                "Method",
+                "Clock",
+                "Budget (s)",
+                "First mean crossing (s)",
+                "Mean gap",
+              ],
+              csv(base + "crossings.csv").map(
+                ([n, method, clock, budget, crossing, loss]) => [
+                  n,
+                  method,
+                  clock,
+                  budget,
+                  crossing || "—",
+                  gap(loss),
+                ],
+              ),
+            );
+          } else {
+            const results = JSON.parse(report.files[base + "summary.json"]);
+            table(
+              block,
+              "All endpoint summaries",
+              [
+                "Workers",
+                "Method",
+                "Budget (s)",
+                "Mean gap",
+                "SE",
+                "Seeds hit",
+                "Mean crossing (s)",
+                "Median hit (s)",
+              ],
+              results.map((r) => [
+                r.workers,
+                r.method,
+                r.budget,
+                gap(r.gap),
+                r.trials > 1 ? gap(r.se) : "—",
+                r.reached_target + "/" + r.trials,
+                r.mean_curve_crossing,
+                r.median_crossing_among_hits?.toFixed(3),
+              ]),
+            );
+            const trialBlock = detail(block, "All per-seed outcomes");
+            table(
+              trialBlock,
+              "Last completed update and first hit",
+              [
+                "Workers",
+                "Method",
+                "Seed",
+                "Steps",
+                "Last update (s)",
+                "Gap",
+                "First hit (s)",
+              ],
+              report.endpoints[base + "trajectories.csv"].map(
+                ([n, method, seed, step, time, loss, hit]) => [
+                  n,
+                  method,
+                  seed,
+                  step,
+                  time.toFixed(3),
+                  gap(loss),
+                  hit?.toFixed(3),
+                ],
+              ),
+            );
+          }
+          files
+            .filter((path) => /(?:config\.json|\.log)$/.test(path))
+            .forEach((path) => preview(block, path));
+        }
+        const code = add(document.querySelector("#source-code"), "ul");
+        for (const [path, purpose] of [
+          [
+            "reproduce.py",
+            "algorithm updates and equal-time experiment runner",
+          ],
+          ["dry_run.py", "hand checks and analytical baseline"],
+          ["audit_results.py", "independent trace audit"],
+          ["read_figure.py", "digitization of the paper’s curves"],
+          ["clock_replay.py", "alternate timing conventions"],
+          ["build_report_data.py", "offline report data"],
+          ["requirements.txt", "pinned dependencies"],
+        ]) {
+          const item = add(code, "li");
+          link(item, path);
+          add(item, "span", " — " + purpose);
+        }
+        preview(document.querySelector("#audit-logs"), "results-audit.log");
+        const paper = readCurves("figure5_reference.csv");
+        const clocks = csv("runs/clock-replay/crossings.csv");
+        table(
+          document.querySelector("#clock-table"),
+          "First mean crossing of 10⁻⁴ by clock",
+          [
+            "Workers",
+            "Method",
+            "Paper ≈ (s)",
+            "Realized (s)",
+            "Expected (s)",
+            "Charged refresh (s)",
+          ],
+          clocks
+            .filter((r) => r[2] === "realized" && r[1] !== methods[0])
+            .map(([n, method]) => {
+              const points = paper.get(n + method);
+              const next = points.findIndex(([, loss]) => loss <= 1e-4);
+              const [a, y] = points[next - 1],
+                [b, z] = points[next];
+              const crossing =
+                a + ((b - a) * Math.log(1e-4 / y)) / Math.log(z / y);
+              return [
+                n,
+                method,
+                crossing.toFixed(1),
+                ...["realized", "expected", "charged-refresh"].map(
+                  (clock) =>
+                    clocks.find(
+                      (r) => r[0] === n && r[1] === method && r[2] === clock,
+                    )[4] || "—",
+                ),
+              ];
+            }),
+        );
+      }
+      renderArchive();
+    </script>
+  </body>
+</html>
