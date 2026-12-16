@@ -1,0 +1,2 @@
+﻿{'audit': True, 'reference_only': False, 'device': 'cpu', 'threads': 1, 'seed': 42, 'drift': 'paper', 'method': 'divi', 'warmup': 2000, 'steps': 10000, 'samples': 100000, 'reference_score': False}
+{"mixture_mse_before": 1.3466715812683105, "mixture_mse_after": 0.005104664713144302, "drift_derivative_errors": {"paper": 7.509095212299144e-08, "code": 1.3493570349965012e-07}, "kde_check": "passed"}

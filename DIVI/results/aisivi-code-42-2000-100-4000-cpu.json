@@ -1,0 +1,16 @@
+{
+  "method": "aisivi",
+  "steps": 100,
+  "warmup": 2000,
+  "samples": 4000,
+  "seed": 42,
+  "device": "cpu",
+  "threads": 4,
+  "drift": "code",
+  "implementation": "upstream",
+  "upstream_revision": "2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f",
+  "torch": "2.9.0+cpu",
+  "reference_draws": 1000,
+  "training_seconds": 768.5363010000146,
+  "elm": 60.56538391113281
+}

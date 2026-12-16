@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Can denoising improve variational inference? | DIVI reproduction
+    </title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #28221b;
+        --muted: #655a4c;
+        --rule: #dbcfbf;
+        --beige: #f6f0e6;
+        --accent: #654726;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 1.25rem;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: white;
+        font:
+          18px/1.6 "Times New Roman",
+          Times,
+          serif;
+      }
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      main {
+        width: min(1040px, calc(100% - 3rem));
+        margin: auto;
+        padding: 0 0 4rem;
+      }
+      header {
+        padding: clamp(2.4rem, 6vw, 5rem) 0 1.7rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .paper-label {
+        margin: 0 0 0.7rem;
+        color: var(--muted);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        margin-bottom: 0;
+        font-size: clamp(2.55rem, 6vw, 4.4rem);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 21ch;
+      }
+      h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.05rem;
+      }
+      h3 {
+        font-size: 1.28rem;
+        line-height: 1.22;
+        margin-bottom: 0.45rem;
+      }
+      p {
+        margin-bottom: 1rem;
+        max-width: 88ch;
+        overflow-wrap: break-word;
+      }
+      .claim {
+        background: var(--beige);
+        border-left: 3px solid var(--accent);
+        padding: 1.25rem 1.5rem;
+        margin: 1.55rem 0 1.8rem;
+      }
+      .claim h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        margin: 0 0 0.35rem;
+      }
+      .claim p {
+        margin: 0;
+        font-size: 1.12rem;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 10rem 1fr;
+        gap: 1rem;
+        align-items: start;
+        border-block: 1px solid var(--rule);
+        padding: 1rem 0;
+      }
+      nav strong {
+        color: var(--muted);
+      }
+      nav ol {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem 1.15rem;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        display: inline-block;
+        padding: 0.1rem 0;
+      }
+      section.chapter {
+        padding: 2.15rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .intro {
+        font-size: 1.12rem;
+      }
+      .mechanism {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+        background: var(--beige);
+        margin: 1.4rem 0 1.8rem;
+        padding: 1.1rem 1.3rem;
+      }
+      .mechanism li {
+        position: relative;
+        padding-right: 1rem;
+      }
+      .mechanism li + li {
+        border-left: 1px solid var(--rule);
+        padding-left: 1rem;
+      }
+      .mechanism strong {
+        display: block;
+      }
+      figure {
+        margin: 1.5rem 0 1.75rem;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: white;
+      }
+      figcaption,
+      .note,
+      .sources {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+      figcaption {
+        margin: 0.65rem 0 0;
+        max-width: 89ch;
+      }
+      .explorer {
+        margin: 1.5rem 0 0;
+        padding: 1.25rem 0 0;
+        border-top: 1px solid var(--rule);
+      }
+      .slider-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+      }
+      input[type="range"] {
+        accent-color: var(--accent);
+        width: min(26rem, 100%);
+        min-height: 2rem;
+      }
+      output {
+        display: block;
+        font-variant-numeric: tabular-nums;
+        padding: 0.25rem 0;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 245px;
+        margin: 0.6rem 0;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 1.5rem;
+        border-top: 3px solid #714a28;
+        margin: 0 0.4rem 0.25em 0;
+      }
+      .legend span + span::before {
+        border-top: 3px dashed #3f655c;
+      }
+      .scroll {
+        overflow-x: auto;
+        margin: 1.15rem 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      caption {
+        text-align: left;
+        padding: 0 0 0.6rem;
+        font-weight: 700;
+      }
+      th,
+      td {
+        padding: 0.55rem 0.72rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      thead {
+        background: var(--beige);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .run-list {
+        padding-left: 1.45rem;
+        margin: 1rem 0 1.6rem;
+      }
+      .run-list li {
+        padding: 0 0 0.8rem 0.25rem;
+        margin: 0 0 0.8rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .run-list h3 {
+        margin-bottom: 0.22rem;
+      }
+      .run-list p {
+        margin-bottom: 0.32rem;
+      }
+      details {
+        padding: 0.65rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+      }
+      details ul {
+        padding-left: 1.35rem;
+      }
+      .gaps {
+        margin: 0;
+      }
+      .gaps dt {
+        font-size: 1.19rem;
+        font-weight: 700;
+      }
+      .gaps dd {
+        margin: 0.2rem 0 1.1rem;
+        max-width: 78ch;
+      }
+      .verdict {
+        background: var(--beige);
+        padding: 1rem 1.25rem;
+      }
+      .verdict p:last-child {
+        margin-bottom: 0;
+      }
+      .file-list {
+        padding-left: 1.3rem;
+      }
+      code {
+        overflow-wrap: anywhere;
+        font-size: 0.85em;
+      }
+      @media (max-width: 680px) {
+        main {
+          width: calc(100% - 1.8rem);
+        }
+        nav {
+          grid-template-columns: 1fr;
+          gap: 0.4rem;
+        }
+        nav ol {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .mechanism {
+          grid-template-columns: 1fr;
+          gap: 0.65rem;
+        }
+        .mechanism li + li {
+          border-left: 0;
+          padding-left: 0;
+          border-top: 1px solid var(--rule);
+          padding-top: 0.65rem;
+        }
+        .claim {
+          padding: 1rem;
+        }
+      }
+      @media print {
+        main {
+          width: 100%;
+          padding: 0;
+        }
+        nav,
+        .slider-row {
+          display: none;
+        }
+        figure,
+        table,
+        .verdict {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top">
+      <header>
+        <p class="paper-label">
+          Denoising Implicit Variational Inference · NeurIPS 2026 reproduction
+        </p>
+        <h1>
+          Can denoising make variational inference more accurate and faster?
+        </h1>
+      </header>
+      <section id="claim" class="claim" aria-labelledby="claim-title">
+        <h2 id="claim-title">Claim:</h2>
+        <p>
+          <strong
+            >On the 100-dimensional conditioned diffusion posterior, DIVI
+            reports an ELM of 75.162 ± 0.020, higher than all four variational
+            baselines and closest to SGLD at 75.316. DIVI also reports the
+            shortest training time, 335 seconds.</strong
+          >
+          <a href="https://arxiv.org/abs/2610.24509">Paper, Table 2</a>
+        </p>
+      </section>
+      <nav aria-label="Report index">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#paper">What the paper says</a></li>
+          <li><a href="#test">What was tested</a></li>
+          <li><a href="#logs">Run history and logs</a></li>
+          <li><a href="#gaps">Gaps and next tests</a></li>
+          <li><a href="#verdict">Final verdict</a></li>
+          <li><a href="#sources">Code and references</a></li>
+        </ol>
+      </nav>
+
+      <section id="paper" class="chapter" aria-labelledby="paper-title">
+        <h2 id="paper-title">What the paper says</h2>
+        <p class="intro">
+          Twenty noisy observations give partial information about a hidden path
+          with 100 time points. The task is to infer both the path and the
+          uncertainty at each point.
+        </p>
+        <h3>Where denoising enters</h3>
+        <p>
+          A semi-implicit variational model generates paths by mixing many
+          conditional Gaussians. The score is the gradient of the log density
+          with respect to the path. Each conditional Gaussian has a tractable
+          score, while evaluating the score of the mixture requires averaging
+          over the mixing variable given the path.
+        </p>
+        <ol class="mechanism" aria-label="DIVI algorithm in three steps">
+          <li>
+            <strong>Generate a path</strong> Draw mixing noise, then sample a
+            path from its conditional Gaussian.
+          </li>
+          <li>
+            <strong>Fit the score</strong> Given only the sampled path, train a
+            network against the known conditional score. The optimal
+            squared-error prediction is the marginal score.
+          </li>
+          <li>
+            <strong>Update the generator</strong> Push fresh samples using the
+            difference between the target score and the learned score, then
+            repeat.
+          </li>
+        </ol>
+        <h3>What the benchmark measures</h3>
+        <p>
+          Figure 2 shows posterior paths and pointwise uncertainty. Table 2 uses
+          expected log marginal likelihood (ELM): fit a one-dimensional Gaussian
+          kernel density at each time point, score the SGLD reference paths,
+          then sum the average log densities across the 100 coordinates. Higher
+          ELM means better marginal agreement. Dependence between time points is
+          outside this metric.
+        </p>
+        <figure>
+          <img
+            src="paper-figure-2.png"
+            width="1080"
+            height="546"
+            alt="Six panels from Figure 2, showing the true latent path and observations alongside inferred paths and uncertainty bands for SGLD, SIVI, UIVI, DIVI, AISIVI and KSIVI."
+          />
+          <figcaption>
+            <strong>Figure 2 from the paper.</strong> Magenta shows the latent
+            path, red dots mark observations, and the shaded areas show
+            pointwise 95% posterior intervals. The figure describes path
+            estimates. The numerical comparison below uses Table 2.
+            <a href="https://arxiv.org/abs/2610.24509">Section 6.2</a>
+          </figcaption>
+        </figure>
+        <div class="explorer">
+          <h3>How the posterior changes between paper and code</h3>
+          <p>
+            The paper uses cubic drift <code>10x(1 − x²)</code>. The released
+            inference code divides that expression by <code>1 + x²</code>. The
+            plot shows the resulting mean next state at a time step of 0.01.
+            Both versions add noise with variance 0.01.
+          </p>
+          <div class="slider-row">
+            <label for="state"><strong>Current state</strong></label
+            ><input
+              id="state"
+              type="range"
+              min="-3"
+              max="3"
+              step=".05"
+              value="2"
+              aria-describedby="means"
+            />
+          </div>
+          <output id="means" for="state" aria-live="polite"
+            >At x = 2.00, the paper’s mean next state is 1.400 and the code’s is
+            1.880.</output
+          >
+          <div class="legend" aria-hidden="true">
+            <span>Paper equation</span><span>Released code</span>
+          </div>
+          <canvas
+            id="transition"
+            role="img"
+            aria-label="Mean next state against current state for the paper and released code. The slider moves the comparison point."
+            >The slider readout gives both transition means.</canvas
+          >
+        </div>
+      </section>
+
+      <section id="test" class="chapter" aria-labelledby="test-title">
+        <h2 id="test-title">What was tested</h2>
+        <p>
+          The main experiment uses the released posterior and its released SGLD
+          draws for all five methods. DIVI, KSIVI and SIVI use independent
+          implementations. AISIVI and UIVI use the authors’ trainers at the
+          pinned revision. Each full run uses seed 42, 100,000 model draws and
+          the same 1,000 evaluation paths. The paper reports means and standard
+          errors across ten runs.
+        </p>
+        <p>
+          The independent DIVI follows Algorithm 1 by updating the score network
+          before updating the generator. The authors’ runner performs the
+          generator update first and uses a separate warmup Adam optimizer. The
+          full AISIVI and UIVI reruns used the released training settings with
+          optional periodic plots and metrics disabled.
+        </p>
+        <div
+          class="scroll"
+          tabindex="0"
+          aria-label="Scrollable Table 2 comparison"
+        >
+          <table>
+            <caption>
+              Table 2 against the completed reproduction runs
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Paper ELM ± SE</th>
+                <th scope="col">Seed 42 ELM</th>
+                <th scope="col">Training steps</th>
+                <th scope="col">Paper seconds</th>
+                <th scope="col">Run seconds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">SGLD, released draws</th>
+                <td>75.316</td>
+                <td>75.31626</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row">DIVI</th>
+                <td>75.162 ± 0.020</td>
+                <td><strong>75.20509</strong></td>
+                <td>10,000</td>
+                <td>335</td>
+                <td>2,735.23 CPU</td>
+              </tr>
+              <tr>
+                <th scope="row">KSIVI</th>
+                <td>74.808 ± 0.040</td>
+                <td>75.01473</td>
+                <td>100,000</td>
+                <td>948</td>
+                <td>3,571.38 CPU</td>
+              </tr>
+              <tr>
+                <th scope="row">AISIVI</th>
+                <td>74.687 ± 0.030</td>
+                <td>74.74316</td>
+                <td>10,000</td>
+                <td>736</td>
+                <td>1,729.38 CUDA</td>
+              </tr>
+              <tr>
+                <th scope="row">SIVI</th>
+                <td>58.309 ± 0.110</td>
+                <td>57.89116</td>
+                <td>10,000</td>
+                <td>368</td>
+                <td>770.28 CPU</td>
+              </tr>
+              <tr>
+                <th scope="row">UIVI</th>
+                <td>21.866 ± 0.230</td>
+                <td>20.17755</td>
+                <td>10,000</td>
+                <td>756</td>
+                <td>2,804.13 CPU</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img
+            src="elm-comparison.png"
+            width="1520"
+            height="656"
+            loading="lazy"
+            alt="Paper and reproduction bars for all five variational methods. Both sets rank DIVI first, followed by KSIVI, AISIVI, SIVI and UIVI."
+          />
+          <figcaption>
+            <strong>Reproduced ELM ranking.</strong> DIVI finished 0.19036 ahead
+            of KSIVI, compared with the paper’s 0.354, and 0.11117 below the
+            released SGLD reference.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="logs" class="chapter" aria-labelledby="logs-title">
+        <h2 id="logs-title">Run history and logs</h2>
+        <ol class="run-list">
+          <li>
+            <h3>Check the score, gradient and evaluator</h3>
+            <p>
+              The analytic mixture test reduced score MSE from 1.34667 to
+              0.00510. The plug-in ELBO gradient, both diffusion gradients and
+              the hand-calculated KDE passed their checks. The full SGLD
+              evaluator returned 75.31626 on released draws, matching the
+              printed reference to three decimal places.
+            </p>
+            <a href="logs/audit-elbo.log">Analytic checks</a> ·
+            <a href="logs/reference-cli.log">SGLD evaluation</a>
+          </li>
+          <li>
+            <h3>Resolve launch and data-loading failures</h3>
+            <p>
+              The initial GitHub fetch and an import before dependency
+              installation completed both failed. The first DIVI scoring attempt
+              also exposed a dictionary-wrapped SGLD file. A loader fix allowed
+              the retry to finish. An initial SIVI launch inherited KSIVI’s
+              iteration default and was restarted with 10,000 steps.
+            </p>
+            <a href="logs/source-fetch.log">Fetch attempt</a> ·
+            <a href="logs/audit-before-install-completed.log">Import attempt</a>
+            · <a href="logs/dry-code.log">Loader failure</a> ·
+            <a href="logs/full-sivi-code-seed42.log">Stopped SIVI launch</a>
+          </li>
+          <li>
+            <h3>Exercise both posterior definitions</h3>
+            <p>
+              The 200-step DIVI pilots scored 66.42404 with released drift and
+              64.51584 with cubic drift against the released reference. A
+              separate cubic SGLD sampler then enabled a matched 40-step smoke
+              test. Those runs checked the pipeline and motivated holding the
+              released target fixed for Table 2.
+            </p>
+            <a href="logs/dry-code-retry.log">Released pilot</a> ·
+            <a href="logs/dry-paper.log">Cross-target pilot</a> ·
+            <a href="logs/paper-sgld-smoke.log">Matched cubic reference</a> ·
+            <a href="logs/paper-matched-smoke.log">Cubic DIVI</a> ·
+            <a href="logs/paper-matched-ksivi-smoke.log">Cubic KSIVI</a>
+          </li>
+          <li>
+            <h3>Complete the independent CPU comparisons</h3>
+            <p>
+              DIVI, KSIVI and SIVI finished at the paper’s iteration budgets.
+              Their order matched the paper, with DIVI 0.19036 ahead of KSIVI.
+              The two remaining methods then used the upstream trainers under
+              the same evaluator.
+            </p>
+            <a href="logs/full-divi-code-seed42-retry.log">DIVI console</a> ·
+            <a href="logs/full-ksivi-code-seed42.log">KSIVI console</a> ·
+            <a href="logs/full-sivi-code-seed42-retry.log">SIVI console</a>
+          </li>
+          <li>
+            <h3>Run UIVI and diagnose its reverse sampler</h3>
+            <p>
+              The released UIVI trainer scored 20.17755. HMC recorded zero
+              acceptance across all 10,000 updates. At a fixed pilot checkpoint,
+              reducing the step size from 0.2 to 0.005 raised acceptance to
+              13.20%. The diagnostic held the checkpoint and random draws fixed.
+              The full run retained the released setting.
+            </p>
+            <a href="logs/uivi-upstream-full.log">Full UIVI console</a> ·
+            <a href="logs/uivi-full-hmc-acceptance.log"
+              >Full-run acceptance audit</a
+            >
+            · <a href="logs/uivi-hmc-replay.log">Step-size replay</a>
+          </li>
+          <li>
+            <h3>Move AISIVI from CPU pilots to Colab</h3>
+            <p>
+              The CPU run completed the published 2,000-step warmup and scored
+              60.56538 after 100 main steps. The pilot throughput made a full
+              local run impractical for the submission window. Colab completed
+              the full configuration at 74.74316. The two Colab JSONs are
+              available. The full Colab console log and GPU model are absent
+              from the supplied evidence.
+            </p>
+            <a href="logs/aisivi-upstream-full-warmup-pilot.log"
+              >CPU warmup and pilot</a
+            >
+            ·
+            <a href="results/aisivi-code-42-20-20-1000-cuda.json"
+              >CUDA pilot record</a
+            >
+            ·
+            <a href="results/aisivi-code-42-2000-10000-100000-cuda.json"
+              >CUDA full result</a
+            >
+          </li>
+        </ol>
+        <details>
+          <summary>All 34 console logs</summary>
+          <ul>
+            <li>
+              <a href="logs/aisivi-upstream-eight-thread-pilot.log"
+                >aisivi-upstream-eight-thread-pilot</a
+              ><br /><span class="note"
+                >Eight-thread AISIVI pilot; higher thread count still projected
+                several hours.</span
+              >
+            </li>
+            <li>
+              <a href="logs/aisivi-upstream-full-warmup-pilot.log"
+                >aisivi-upstream-full-warmup-pilot</a
+              ><br /><span class="note"
+                >Full AISIVI warmup and 100 main updates; supported moving
+                training to CUDA.</span
+              >
+            </li>
+            <li>
+              <a href="logs/aisivi-upstream-pilot.log">aisivi-upstream-pilot</a
+              ><br /><span class="note"
+                >Twenty-step AISIVI CPU pilot; checked reverse flow and
+                ELM.</span
+              >
+            </li>
+            <li>
+              <a href="logs/audit-before-install-completed.log"
+                >audit-before-install-completed</a
+              ><br /><span class="note"
+                >Failed PyTorch import during installation; rerun after
+                dependencies settled.</span
+              >
+            </li>
+            <li>
+              <a href="logs/audit-elbo.log">audit-elbo</a><br /><span
+                class="note"
+                >Analytic ELBO, Gaussian mixture, target gradients and KDE
+                checks.</span
+              >
+            </li>
+            <li>
+              <a href="logs/audit-final.log">audit-final</a><br /><span
+                class="note"
+                >Repeat audit after the reference loader changes.</span
+              >
+            </li>
+            <li>
+              <a href="logs/audit.log">audit</a><br /><span class="note"
+                >Initial analytic score and evaluator checks.</span
+              >
+            </li>
+            <li>
+              <a href="logs/divi-upstream-wrapper-smoke.log"
+                >divi-upstream-wrapper-smoke</a
+              ><br /><span class="note"
+                >One-step DIVI smoke test for the upstream runner.</span
+              >
+            </li>
+            <li>
+              <a href="logs/dry-code-retry.log">dry-code-retry</a><br /><span
+                class="note"
+                >Released-target DIVI 200-step retry; checked end-to-end
+                scoring.</span
+              >
+            </li>
+            <li>
+              <a href="logs/dry-code.log">dry-code</a><br /><span class="note"
+                >Initial DIVI dry run; evaluation exposed the reference file
+                format.</span
+              >
+            </li>
+            <li>
+              <a href="logs/dry-ksivi.log">dry-ksivi</a><br /><span class="note"
+                >200-step KSIVI smoke test; confirmed training and scoring while
+                annealing.</span
+              >
+            </li>
+            <li>
+              <a href="logs/dry-paper.log">dry-paper</a><br /><span class="note"
+                >200-step cubic DIVI sensitivity check using the released
+                reference.</span
+              >
+            </li>
+            <li>
+              <a href="logs/dry-sivi.log">dry-sivi</a><br /><span class="note"
+                >200-step SIVI smoke test; checked the mixture-bound
+                implementation.</span
+              >
+            </li>
+            <li>
+              <a href="logs/full-divi-code-seed42-retry.log"
+                >full-divi-code-seed42-retry</a
+              ><br /><span class="note"
+                >Completed 10,000-step DIVI run and SGLD reference check.</span
+              >
+            </li>
+            <li>
+              <a href="logs/full-divi-code-seed42.log">full-divi-code-seed42</a
+              ><br /><span class="note"
+                >First full DIVI launch; stopped after the dry run exposed the
+                loader issue.</span
+              >
+            </li>
+            <li>
+              <a href="logs/full-ksivi-code-seed42.log"
+                >full-ksivi-code-seed42</a
+              ><br /><span class="note">Completed 100,000-step KSIVI run.</span>
+            </li>
+            <li>
+              <a href="logs/full-sgld-reference.log">full-sgld-reference</a
+              ><br /><span class="note"
+                >Independent evaluator on the full released SGLD draw
+                bank.</span
+              >
+            </li>
+            <li>
+              <a href="logs/full-sivi-code-seed42-retry.log"
+                >full-sivi-code-seed42-retry</a
+              ><br /><span class="note">Completed 10,000-step SIVI run.</span>
+            </li>
+            <li>
+              <a href="logs/full-sivi-code-seed42.log">full-sivi-code-seed42</a
+              ><br /><span class="note"
+                >Stopped SIVI launch with the wrong iteration default.</span
+              >
+            </li>
+            <li>
+              <a href="logs/ksivi-upstream-wrapper-smoke.log"
+                >ksivi-upstream-wrapper-smoke</a
+              ><br /><span class="note"
+                >One-step KSIVI smoke test for the upstream runner.</span
+              >
+            </li>
+            <li>
+              <a href="logs/matched-paper-audit.log">matched-paper-audit</a
+              ><br /><span class="note"
+                >Analytic score checks for the matched cubic pipeline.</span
+              >
+            </li>
+            <li>
+              <a href="logs/paper-matched-ksivi-smoke.log"
+                >paper-matched-ksivi-smoke</a
+              ><br /><span class="note"
+                >40-step KSIVI smoke test using the matched cubic
+                reference.</span
+              >
+            </li>
+            <li>
+              <a href="logs/paper-matched-smoke.log">paper-matched-smoke</a
+              ><br /><span class="note"
+                >40-step DIVI smoke test using the matched cubic
+                reference.</span
+              >
+            </li>
+            <li>
+              <a href="logs/paper-sgld-smoke.log">paper-sgld-smoke</a
+              ><br /><span class="note"
+                >Generated the reduced, independent cubic SGLD draw banks.</span
+              >
+            </li>
+            <li>
+              <a href="logs/reference-cli.log">reference-cli</a><br /><span
+                class="note"
+                >Reference-only CLI reproduced the released SGLD score.</span
+              >
+            </li>
+            <li>
+              <a href="logs/released-reference-regression.log"
+                >released-reference-regression</a
+              ><br /><span class="note"
+                >Small regression check for the released reference branch.</span
+              >
+            </li>
+            <li>
+              <a href="logs/sivi-upstream-wrapper-smoke.log"
+                >sivi-upstream-wrapper-smoke</a
+              ><br /><span class="note"
+                >One-step SIVI smoke test for the upstream runner.</span
+              >
+            </li>
+            <li>
+              <a href="logs/source-fetch.log">source-fetch</a><br /><span
+                class="note"
+                >Sandboxed clone attempt failed; retry fetched the pinned
+                source.</span
+              >
+            </li>
+            <li>
+              <a href="logs/uivi-checkpoint-reevaluation.log"
+                >uivi-checkpoint-reevaluation</a
+              ><br /><span class="note"
+                >Re-evaluation of the UIVI pilot checkpoint recovered identical
+                ELM.</span
+              >
+            </li>
+            <li>
+              <a href="logs/uivi-full-hmc-acceptance.log"
+                >uivi-full-hmc-acceptance</a
+              ><br /><span class="note"
+                >Aggregate acceptance and movement over all 10,000 UIVI
+                updates.</span
+              >
+            </li>
+            <li>
+              <a href="logs/uivi-hmc-diagnostic.log">uivi-hmc-diagnostic</a
+              ><br /><span class="note"
+                >Sampler-only HMC step-size comparison on a fixed
+                checkpoint.</span
+              >
+            </li>
+            <li>
+              <a href="logs/uivi-hmc-replay.log">uivi-hmc-replay</a><br /><span
+                class="note"
+                >Replay of the HMC diagnostic through the command-line
+                runner.</span
+              >
+            </li>
+            <li>
+              <a href="logs/uivi-upstream-full.log">uivi-upstream-full</a
+              ><br /><span class="note"
+                >Completed 10,000-step UIVI training and ELM evaluation.</span
+              >
+            </li>
+            <li>
+              <a href="logs/uivi-upstream-pilot.log">uivi-upstream-pilot</a
+              ><br /><span class="note"
+                >Twenty-step UIVI pilot; exposed zero reverse-chain
+                acceptance.</span
+              >
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>All 20 machine-readable run records</summary>
+          <ul>
+            <li>
+              <a href="results/aisivi-code-42-20-20-1000-cpu.json"
+                >AISIVI / code drift / 20 steps / 1,000 draws / cpu / ELM
+                -3138.33594</a
+              >
+            </li>
+            <li>
+              <a href="results/aisivi-code-42-20-20-1000-cuda.json"
+                >AISIVI / code drift / 20 steps / 1,000 draws / cuda / ELM
+                -2957.17529</a
+              >
+            </li>
+            <li>
+              <a href="results/aisivi-code-42-2000-100-4000-cpu.json"
+                >AISIVI / code drift / 100 steps / 4,000 draws / cpu / ELM
+                60.56538</a
+              >
+            </li>
+            <li>
+              <a href="results/aisivi-code-42-2000-10000-100000-cuda.json"
+                >AISIVI / code drift / 10,000 steps / 100,000 draws / cuda / ELM
+                74.74316</a
+              >
+            </li>
+            <li>
+              <a href="results/aisivi-code-42-5-8-500-cpu.json"
+                >AISIVI / code drift / 8 steps / 500 draws / cpu / ELM
+                -10606.48047</a
+              >
+            </li>
+            <li>
+              <a href="results/divi-code-42-0-1-64-cpu.json"
+                >DIVI / code drift / 1 steps / 64 draws / cpu / ELM
+                -7798.86133</a
+              >
+            </li>
+            <li>
+              <a href="results/divi-code-42-2000-10000-100000.json"
+                >DIVI / code drift / 10,000 steps / 100,000 draws / cpu / ELM
+                75.20509</a
+              >
+            </li>
+            <li>
+              <a href="results/divi-code-42-40-200-4000.json"
+                >DIVI / code drift / 200 steps / 4,000 draws / cpu / ELM
+                66.42404</a
+              >
+            </li>
+            <li>
+              <a href="results/divi-paper-42-10-40-320-paper-smoke.json"
+                >DIVI / paper drift / 40 steps / 320 draws / cpu / ELM
+                41.20576</a
+              >
+            </li>
+            <li>
+              <a href="results/divi-paper-42-40-200-4000.json"
+                >DIVI / paper drift / 200 steps / 4,000 draws / cpu / ELM
+                64.51584</a
+              >
+            </li>
+            <li>
+              <a href="results/ksivi-code-42-0-1-64-cpu.json"
+                >KSIVI / code drift / 1 steps / 64 draws / cpu / ELM
+                -7866.39551</a
+              >
+            </li>
+            <li>
+              <a href="results/ksivi-code-42-0-100000-100000.json"
+                >KSIVI / code drift / 100,000 steps / 100,000 draws / cpu / ELM
+                75.01473</a
+              >
+            </li>
+            <li>
+              <a href="results/ksivi-code-42-0-200-4000.json"
+                >KSIVI / code drift / 200 steps / 4,000 draws / cpu / ELM
+                -11658.99121</a
+              >
+            </li>
+            <li>
+              <a href="results/ksivi-paper-42-0-40-320-paper-smoke.json"
+                >KSIVI / paper drift / 40 steps / 320 draws / cpu / ELM
+                -10026.27148</a
+              >
+            </li>
+            <li>
+              <a href="results/sivi-code-42-0-1-64-cpu.json"
+                >SIVI / code drift / 1 steps / 64 draws / cpu / ELM
+                -7760.94922</a
+              >
+            </li>
+            <li>
+              <a href="results/sivi-code-42-0-10000-100000.json"
+                >SIVI / code drift / 10,000 steps / 100,000 draws / cpu / ELM
+                57.89116</a
+              >
+            </li>
+            <li>
+              <a href="results/sivi-code-42-0-200-4000.json"
+                >SIVI / code drift / 200 steps / 4,000 draws / cpu / ELM
+                61.84619</a
+              >
+            </li>
+            <li>
+              <a href="results/uivi-code-42-0-10000-100000-cpu.json"
+                >UIVI / code drift / 10,000 steps / 100,000 draws / cpu / ELM
+                20.17755</a
+              >
+            </li>
+            <li>
+              <a href="results/uivi-code-42-0-20-1000-cpu-reeval.json"
+                >UIVI / code drift / 20 steps / 1,000 draws / cpu / ELM
+                -4358.80664 (checkpoint evaluation)</a
+              >
+            </li>
+            <li>
+              <a href="results/uivi-code-42-0-20-1000-cpu.json"
+                >UIVI / code drift / 20 steps / 1,000 draws / cpu / ELM
+                -4358.80664</a
+              >
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="gaps" class="chapter" aria-labelledby="gaps-title">
+        <h2 id="gaps-title">Gaps and next tests</h2>
+        <dl class="gaps">
+          <dt>Paper and code use different transition densities.</dt>
+          <dd>
+            At x = 2 the paper gives a next-state mean of 1.400 and the released
+            inference code gives 1.880. The full ranking applies to the released
+            target. A separate, convergence-checked cubic SGLD reference and
+            full cubic runs would test whether the ordering transfers.
+          </dd>
+          <dt>Seed 42 checks the ordering once.</dt>
+          <dd>
+            The published values are ten-run means. Repeat the benchmark with
+            independent seeds, report the mean and standard error, and track the
+            DIVI–KSIVI difference on matched seeds.
+          </dd>
+          <dt>The timing comparison uses mixed hardware.</dt>
+          <dd>
+            CPU jobs overlapped and AISIVI ran on Colab CUDA. Test speed by
+            timing all five methods serially on the same GPU, including warmup
+            and applying the same evaluation and logging boundaries.
+          </dd>
+          <dt>
+            UIVI’s reverse chain did not move under the released settings.
+          </dt>
+          <dd>
+            The initial mixing draw already has the reverse-conditional law
+            given the generated path. Repeated draws from an immobile chain
+            supply no additional variance reduction. A matched training ablation
+            can test whether a smaller HMC step changes final ELM.
+          </dd>
+        </dl>
+      </section>
+
+      <section id="verdict" class="chapter" aria-labelledby="verdict-title">
+        <h2 id="verdict-title">Final verdict</h2>
+        <div class="verdict">
+          <p>
+            <strong
+              >ELM ranking reproduced at seed 42. Full claim
+              inconclusive.</strong
+            >
+          </p>
+          <p>
+            DIVI scored 75.20509 on the released benchmark, 0.04309 above the
+            published mean. It led all four variational baselines and came
+            closest to SGLD. The reported across-seed estimates and
+            fastest-training result remain open. The paper–code drift
+            discrepancy is confirmed. Its effect on the full-budget ranking
+            remains open.
+          </p>
+        </div>
+      </section>
+
+      <section id="sources" class="chapter" aria-labelledby="sources-title">
+        <h2 id="sources-title">Source code and references</h2>
+        <ul class="file-list">
+          <li>
+            <a href="reproduce.py"
+              >Independent implementations, SGLD sampler and ELM evaluator</a
+            >
+          </li>
+          <li>
+            <a href="run_upstream.py"
+              >Released training wrapper and HMC diagnostic</a
+            >
+            · <a href="baselines_colab.ipynb">Baseline notebook</a> &middot; <a href="table2_colab.ipynb">Controlled Table 2 GPU campaign</a>
+          </li>
+          <li>
+            <a href="requirements.txt">Independent CPU environment</a> ·
+            <a href="requirements-upstream-cpu.txt">Upstream CPU environment</a>
+            · <a href="README.md">Commands, presets and reference hashes</a>
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2610.24509"
+              >Wang, Wu, Yu and Zhang, Denoising Implicit Variational
+              Inference</a
+            >
+            ·
+            <a
+              href="https://github.com/VincentWangzt/DIVI/tree/2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f"
+              >Pinned authors’ code</a
+            >
+          </li>
+          <li>
+            Report examples from the event.
+            <a
+              href="https://huggingface.co/blog/Neurips-2026-MLIntern-Repro/reproducing-three-neurips-papers"
+              >Scoped reproductions across three papers</a
+            >
+            ·
+            <a
+              href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/faq-falsification"
+              >FAQ falsification report</a
+            >
+          </li>
+        </ul>
+        <a href="#top">Back to top</a>
+      </section>
+    </main>
+    <script>
+      const slider = document.querySelector("#state");
+      const readout = document.querySelector("#means");
+      const chart = document.querySelector("#transition");
+      const paperMean = (x) => x + 0.1 * x * (1 - x * x);
+      const codeMean = (x) => x + (0.1 * x * (1 - x * x)) / (1 + x * x);
+
+      function renderTransition() {
+        const x = Number(slider.value);
+        readout.value = `At x = ${x.toFixed(2)}, the paper’s mean next state is ${paperMean(x).toFixed(3)} and the code’s is ${codeMean(x).toFixed(3)}.`;
+        const w = chart.clientWidth;
+        const h = chart.clientHeight;
+        if (w < 100 || h < 100) return;
+        const scale = window.devicePixelRatio || 1;
+        chart.width = Math.round(w * scale);
+        chart.height = Math.round(h * scale);
+        const ctx = chart.getContext("2d");
+        if (!ctx) return;
+        ctx.scale(scale, scale);
+        const px = (n) => 43 + ((n + 3) * (w - 60)) / 6;
+        const py = (n) => 12 + ((3 - n) * (h - 47)) / 6;
+        ctx.font = "14px Times New Roman";
+        ctx.fillStyle = "#655a4c";
+        for (let n = -3; n <= 3; n++) {
+          ctx.strokeStyle = n === 0 ? "#b9a892" : "#eee6db";
+          ctx.beginPath();
+          ctx.moveTo(px(n), py(-3));
+          ctx.lineTo(px(n), py(3));
+          ctx.moveTo(px(-3), py(n));
+          ctx.lineTo(px(3), py(n));
+          ctx.stroke();
+          ctx.textAlign = "center";
+          ctx.fillText(n, px(n), py(-3) + 20);
+          ctx.textAlign = "right";
+          ctx.fillText(n, px(-3) - 7, py(n) + 4);
+        }
+        ctx.strokeStyle = "#a4917a";
+        ctx.beginPath();
+        ctx.moveTo(px(x), py(-3));
+        ctx.lineTo(px(x), py(3));
+        ctx.stroke();
+        for (const [mean, color, dash] of [
+          [paperMean, "#714a28", []],
+          [codeMean, "#3f655c", [7, 4]],
+        ]) {
+          ctx.beginPath();
+          ctx.setLineDash(dash);
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = color;
+          for (let i = 0; i <= 120; i++) {
+            const n = -3 + (6 * i) / 120;
+            if (i === 0) ctx.moveTo(px(n), py(mean(n)));
+            else ctx.lineTo(px(n), py(mean(n)));
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.fillStyle = color;
+          ctx.arc(px(x), py(mean(x)), 4.5, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      }
+      slider.addEventListener("input", renderTransition);
+      if ("ResizeObserver" in window)
+        new ResizeObserver(renderTransition).observe(chart);
+      else window.addEventListener("resize", renderTransition);
+      renderTransition();
+    </script>
+  </body>
+</html>

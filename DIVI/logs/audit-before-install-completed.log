@@ -1,0 +1,10 @@
+﻿python : Traceback (most recent call last):
+At line:3 char:1
++ python -u DIVI/reproduce.py --audit 2>&1 | Tee-Object DIVI/logs/audit ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\coding\neurips\DIVI\reproduce.py", line 9, in <module>
+    from torch import nn
+ImportError: cannot import name 'nn' from 'torch' (unknown location)

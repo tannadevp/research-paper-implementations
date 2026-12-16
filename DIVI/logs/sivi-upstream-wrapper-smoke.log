@@ -1,0 +1,37 @@
+{'method': 'sivi', 'steps': 1, 'warmup': None, 'samples': 64, 'seed': 42, 'device': 'cpu', 'threads': 1, 'diagnose_hmc': None}
+2026-12-14 13:58:56 | INFO | sivi | Target type: Langevin_post
+2026-12-14 13:58:56 | WARNING | sivi | 'target_config_path' not found in main_config; using default: configs/targets/Langevin_post.yaml
+2026-12-14 13:58:56 | INFO | sivi | Using target config path: configs/targets/Langevin_post.yaml
+2026-12-14 13:58:56 | INFO | sivi | Artifacts will be saved to: D:\coding\neurips\DIVI\upstream-runs\SIVI\Langevin_post\20261214_135856
+2026-12-14 13:58:56 | INFO | sivi | Loaded baseline samples from baselines/mcmc/Langevin_post.pt, shape: torch.Size([1000, 100])
+2026-12-14 13:58:56 | INFO | sivi | VI model type: ConditionalGaussianGlobalUniform
+2026-12-14 13:58:56 | INFO | sivi | Using VI model config path: configs/vi_models/ConditionalGaussianGlobalUniform-AISIVI.yaml
+2026-12-14 13:59:01 | INFO | sivi | Saved full configuration to D:\coding\neurips\DIVI\upstream-runs\SIVI\Langevin_post\20261214_135856\full_config.yaml.
+python : 
+At line:7 char:3
++   python -u DIVI/run_upstream.py $method --steps 1 --samples 64 --thr ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Main Training:   0%|          | 0/1 [00:00<?, ?it/s]
+Main Training: 100%|##########| 1/1 [00:10<00:00, 10.92s/it]
+Main Training: 100%|##########| 1/1 [00:10<00:00, 10.92s/it]
+2026-12-14 13:59:12 | INFO | sivi | Training completed. Total time: 10.928s, Avg epoch time: 10.928340s
+{
+  "method": "sivi",
+  "steps": 1,
+  "warmup": 0,
+  "samples": 64,
+  "seed": 42,
+  "device": "cpu",
+  "threads": 1,
+  "diagnose_hmc": null,
+  "drift": "code",
+  "implementation": "upstream",
+  "upstream_revision": "2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f",
+  "torch": "2.9.0+cpu",
+  "reference_draws": 1000,
+  "training_seconds": 11.027618200023426,
+  "elm": -7760.94921875
+}

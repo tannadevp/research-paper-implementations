@@ -1,0 +1,27 @@
+﻿{'audit': False, 'reference_only': False, 'device': 'cpu', 'threads': 4, 'seed': 42, 'drift': 'code', 'method': 'sivi', 'warmup': 0, 'steps': 10000, 'samples': 100000, 'reference_score': False}
+warmup_seconds=0.000
+step=1000 objective=200.526169
+step=2000 objective=227.236145
+step=3000 objective=246.997467
+step=4000 objective=261.276031
+step=5000 objective=272.100677
+step=6000 objective=271.309204
+step=7000 objective=270.826172
+step=8000 objective=271.768951
+step=9000 objective=271.137024
+step=10000 objective=271.183594
+{
+  "method": "sivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 4,
+  "drift": "code",
+  "warmup": 0,
+  "steps": 10000,
+  "samples": 100000,
+  "reference_draws": 1000,
+  "warmup_seconds": 1.1100011761300266e-05,
+  "training_seconds": 770.2807307000039,
+  "elm": 57.89115905761719
+}

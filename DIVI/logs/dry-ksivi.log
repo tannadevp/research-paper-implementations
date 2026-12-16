@@ -1,0 +1,18 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'code', 'method': 'ksivi', 'warmup': 0, 'steps': 200, 'samples': 4000, 'reference_score': False}
+warmup_seconds=0.000
+step=200 ksd_loss=2.303266
+{
+  "method": "ksivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 2,
+  "drift": "code",
+  "warmup": 0,
+  "steps": 200,
+  "samples": 4000,
+  "reference_draws": 1000,
+  "warmup_seconds": 6.399990525096655e-06,
+  "training_seconds": 6.6145646999939345,
+  "elm": -11658.9912109375
+}

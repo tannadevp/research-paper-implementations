@@ -1,0 +1,18 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'code', 'method': 'sivi', 'warmup': 0, 'steps': 200, 'samples': 4000, 'reference_score': False}
+warmup_seconds=0.000
+step=200 objective=170.664566
+{
+  "method": "sivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 2,
+  "drift": "code",
+  "warmup": 0,
+  "steps": 200,
+  "samples": 4000,
+  "reference_draws": 1000,
+  "warmup_seconds": 8.400005754083395e-06,
+  "training_seconds": 27.28756599999906,
+  "elm": 61.84619140625
+}

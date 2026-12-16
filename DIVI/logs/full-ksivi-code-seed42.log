@@ -1,0 +1,117 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 4, 'seed': 42, 'drift': 'code', 'method': 'ksivi', 'warmup': 0, 'steps': 100000, 'samples': 100000, 'reference_score': False}
+warmup_seconds=0.000
+step=1000 ksd_loss=0.867174
+step=2000 ksd_loss=0.641857
+step=3000 ksd_loss=0.516481
+step=4000 ksd_loss=0.579565
+step=5000 ksd_loss=0.608442
+step=6000 ksd_loss=0.698435
+step=7000 ksd_loss=0.662171
+step=8000 ksd_loss=0.730687
+step=9000 ksd_loss=0.863799
+step=10000 ksd_loss=0.884158
+step=11000 ksd_loss=0.832529
+step=12000 ksd_loss=0.943786
+step=13000 ksd_loss=0.770488
+step=14000 ksd_loss=0.900931
+step=15000 ksd_loss=0.970242
+step=16000 ksd_loss=0.864013
+step=17000 ksd_loss=0.958541
+step=18000 ksd_loss=1.131922
+step=19000 ksd_loss=0.869297
+step=20000 ksd_loss=0.875230
+step=21000 ksd_loss=0.909907
+step=22000 ksd_loss=1.037327
+step=23000 ksd_loss=1.069903
+step=24000 ksd_loss=1.142245
+step=25000 ksd_loss=1.195209
+step=26000 ksd_loss=1.101318
+step=27000 ksd_loss=0.752173
+step=28000 ksd_loss=0.951602
+step=29000 ksd_loss=1.029771
+step=30000 ksd_loss=0.908475
+step=31000 ksd_loss=0.982485
+step=32000 ksd_loss=1.112594
+step=33000 ksd_loss=1.093738
+step=34000 ksd_loss=0.890021
+step=35000 ksd_loss=1.079516
+step=36000 ksd_loss=1.295852
+step=37000 ksd_loss=1.456970
+step=38000 ksd_loss=1.101959
+step=39000 ksd_loss=1.288280
+step=40000 ksd_loss=1.170346
+step=41000 ksd_loss=0.940919
+step=42000 ksd_loss=1.099326
+step=43000 ksd_loss=0.631886
+step=44000 ksd_loss=0.851387
+step=45000 ksd_loss=0.705953
+step=46000 ksd_loss=1.014667
+step=47000 ksd_loss=1.345989
+step=48000 ksd_loss=1.261191
+step=49000 ksd_loss=1.264188
+step=50000 ksd_loss=0.675602
+step=51000 ksd_loss=0.881778
+step=52000 ksd_loss=0.657075
+step=53000 ksd_loss=0.943878
+step=54000 ksd_loss=0.436287
+step=55000 ksd_loss=0.914628
+step=56000 ksd_loss=0.688941
+step=57000 ksd_loss=0.848543
+step=58000 ksd_loss=0.857354
+step=59000 ksd_loss=1.178158
+step=60000 ksd_loss=0.913882
+step=61000 ksd_loss=0.753277
+step=62000 ksd_loss=0.531869
+step=63000 ksd_loss=1.221167
+step=64000 ksd_loss=0.812062
+step=65000 ksd_loss=0.987276
+step=66000 ksd_loss=0.676425
+step=67000 ksd_loss=0.686648
+step=68000 ksd_loss=0.564767
+step=69000 ksd_loss=0.945156
+step=70000 ksd_loss=0.778392
+step=71000 ksd_loss=0.854398
+step=72000 ksd_loss=0.530486
+step=73000 ksd_loss=0.760952
+step=74000 ksd_loss=0.635763
+step=75000 ksd_loss=0.728027
+step=76000 ksd_loss=0.578142
+step=77000 ksd_loss=0.854143
+step=78000 ksd_loss=0.427167
+step=79000 ksd_loss=0.439675
+step=80000 ksd_loss=0.983781
+step=81000 ksd_loss=0.254014
+step=82000 ksd_loss=0.602933
+step=83000 ksd_loss=0.168501
+step=84000 ksd_loss=0.089195
+step=85000 ksd_loss=0.475875
+step=86000 ksd_loss=0.746213
+step=87000 ksd_loss=0.459457
+step=88000 ksd_loss=0.851234
+step=89000 ksd_loss=0.360601
+step=90000 ksd_loss=0.648544
+step=91000 ksd_loss=0.339673
+step=92000 ksd_loss=0.269629
+step=93000 ksd_loss=0.109915
+step=94000 ksd_loss=0.485866
+step=95000 ksd_loss=0.495068
+step=96000 ksd_loss=0.325027
+step=97000 ksd_loss=0.313867
+step=98000 ksd_loss=0.406030
+step=99000 ksd_loss=0.549798
+step=100000 ksd_loss=0.484074
+{
+  "method": "ksivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 4,
+  "drift": "code",
+  "warmup": 0,
+  "steps": 100000,
+  "samples": 100000,
+  "reference_draws": 1000,
+  "warmup_seconds": 8.200004231184721e-06,
+  "training_seconds": 3571.3778629000008,
+  "elm": 75.01473236083984
+}

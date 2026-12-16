@@ -1,0 +1,32 @@
+{'method': 'uivi', 'steps': 10000, 'warmup': None, 'samples': 100000, 'seed': 42, 'device': 'cpu', 'threads': 2, 'diagnose_hmc': WindowsPath('D:/coding/neurips/DIVI/upstream-runs/UIVI/Langevin_post/20261214_133349/final_vi.pt')}
+2026-12-14 13:45:06 | INFO | sivi | Target type: Langevin_post
+2026-12-14 13:45:06 | WARNING | sivi | 'target_config_path' not found in main_config; using default: configs/targets/Langevin_post.yaml
+2026-12-14 13:45:06 | INFO | sivi | Using target config path: configs/targets/Langevin_post.yaml
+2026-12-14 13:45:06 | INFO | sivi | Artifacts will be saved to: D:\coding\neurips\DIVI\upstream-runs\UIVI\Langevin_post\20261214_134506
+2026-12-14 13:45:06 | INFO | sivi | Loaded baseline samples from baselines/mcmc/Langevin_post.pt, shape: torch.Size([1000, 100])
+2026-12-14 13:45:06 | INFO | sivi | VI model type: ConditionalGaussianGlobalUniform
+2026-12-14 13:45:06 | INFO | sivi | Using VI model config path: configs/vi_models/ConditionalGaussianGlobalUniform-AISIVI.yaml
+2026-12-14 13:45:11 | WARNING | sivi | 'reverse_model_config_path' not found in main_config; using default: configs/reverse_models/HMC.yaml
+2026-12-14 13:45:11 | INFO | sivi | Using reverse model config path: configs/reverse_models/HMC.yaml
+{
+  "sample_seed": 1042,
+  "transition_seed": 2042,
+  "batch": 128,
+  "score_checks": [
+    {
+      "step_size": 0.2,
+      "acceptance": 0.0,
+      "mean_movement": 0.0
+    },
+    {
+      "step_size": 0.02,
+      "acceptance": 0.0,
+      "mean_movement": 0.0
+    },
+    {
+      "step_size": 0.005,
+      "acceptance": 0.13203124701976776,
+      "mean_movement": 0.1887328326702118
+    }
+  ]
+}

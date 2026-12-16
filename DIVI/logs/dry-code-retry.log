@@ -1,0 +1,20 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'code', 'method': 'divi', 'warmup': 40, 'steps': 200, 'samples': 4000, 'reference_score': True}
+warmup_seconds=6.737
+step=200 dsm_mse=49.378780
+{
+  "method": "divi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 2,
+  "drift": "code",
+  "warmup": 40,
+  "steps": 200,
+  "samples": 4000,
+  "reference_draws": 1000,
+  "warmup_seconds": 6.736828200009768,
+  "training_seconds": 66.21194439999817,
+  "elm": 66.42404174804688,
+  "sgld_elm": 75.13169860839844,
+  "sgld_model_draws": 4000
+}

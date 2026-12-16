@@ -1,0 +1,30 @@
+{'method': 'uivi', 'steps': 20, 'warmup': None, 'samples': 1000, 'seed': 42, 'device': 'cpu', 'threads': 1, 'diagnose_hmc': None, 'evaluate_checkpoint': WindowsPath('D:/coding/neurips/DIVI/upstream-runs/UIVI/Langevin_post/20261214_133349/final_vi.pt')}
+2026-12-14 14:24:45 | INFO | sivi | Target type: Langevin_post
+2026-12-14 14:24:45 | WARNING | sivi | 'target_config_path' not found in main_config; using default: configs/targets/Langevin_post.yaml
+2026-12-14 14:24:45 | INFO | sivi | Using target config path: configs/targets/Langevin_post.yaml
+2026-12-14 14:24:45 | INFO | sivi | Artifacts will be saved to: D:\coding\neurips\DIVI\upstream-runs\UIVI\Langevin_post\20261214_142445
+2026-12-14 14:24:45 | INFO | sivi | Loaded baseline samples from baselines/mcmc/Langevin_post.pt, shape: torch.Size([1000, 100])
+2026-12-14 14:24:45 | INFO | sivi | VI model type: ConditionalGaussianGlobalUniform
+2026-12-14 14:24:45 | INFO | sivi | Using VI model config path: configs/vi_models/ConditionalGaussianGlobalUniform-AISIVI.yaml
+2026-12-14 14:24:50 | WARNING | sivi | 'reverse_model_config_path' not found in main_config; using default: configs/reverse_models/HMC.yaml
+2026-12-14 14:24:50 | INFO | sivi | Using reverse model config path: configs/reverse_models/HMC.yaml
+2026-12-14 14:24:50 | INFO | sivi | Saved full configuration to D:\coding\neurips\DIVI\upstream-runs\UIVI\Langevin_post\20261214_142445\full_config.yaml.
+Evaluating ELM with 1,000 draws and 1,000 reference paths
+{
+  "method": "uivi",
+  "steps": 20,
+  "warmup": 0,
+  "samples": 1000,
+  "seed": 42,
+  "device": "cpu",
+  "threads": 1,
+  "diagnose_hmc": null,
+  "evaluate_checkpoint": true,
+  "drift": "code",
+  "implementation": "upstream",
+  "upstream_revision": "2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f",
+  "torch": "2.9.0+cpu",
+  "reference_draws": 1000,
+  "training_seconds": null,
+  "elm": -4358.806640625
+}

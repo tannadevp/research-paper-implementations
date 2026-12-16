@@ -1,0 +1,32 @@
+{'audit': False, 'reference_only': False, 'generate_reference': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'paper', 'method': 'divi', 'warmup': 10, 'steps': 40, 'samples': 320, 'reference_score': True, 'reference_file': WindowsPath('DIVI/references/paper-smoke.pt'), 'chains': 1000, 'burn_in': 100000, 'retained': 100, 'thin': 20, 'sgld_step_size': 0.0001}
+warmup_seconds=0.829
+step=40 dsm_mse=51.153404
+{
+  "method": "divi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 2,
+  "drift": "paper",
+  "warmup": 10,
+  "steps": 40,
+  "samples": 320,
+  "reference_draws": 32,
+  "reference_metadata": {
+    "drift": "paper",
+    "observation_seed": 2022,
+    "seed": 42,
+    "chains_per_bank": 32,
+    "burn_in": 4000,
+    "retained": 10,
+    "thinning": 20,
+    "step_size": 0.0001,
+    "device": "cpu",
+    "torch": "2.9.0+cpu"
+  },
+  "warmup_seconds": 0.8291391000093427,
+  "training_seconds": 5.695658899989212,
+  "elm": 41.20575714111328,
+  "sgld_elm": 68.5823745727539,
+  "sgld_model_draws": 320
+}

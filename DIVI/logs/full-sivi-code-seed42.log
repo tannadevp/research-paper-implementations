@@ -1,0 +1,3 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 4, 'seed': 42, 'drift': 'code', 'method': 'sivi', 'warmup': 0, 'steps': 100000, 'samples': 100000, 'reference_score': False}
+warmup_seconds=0.000
+step=1000 objective=200.526169

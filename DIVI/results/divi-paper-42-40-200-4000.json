@@ -1,0 +1,15 @@
+{
+  "method": "divi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 2,
+  "drift": "paper",
+  "warmup": 40,
+  "steps": 200,
+  "samples": 4000,
+  "reference_draws": 1000,
+  "warmup_seconds": 8.114002099988284,
+  "training_seconds": 70.4828506999911,
+  "elm": 64.51583862304688
+}

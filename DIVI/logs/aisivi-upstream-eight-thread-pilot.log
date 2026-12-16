@@ -1,0 +1,56 @@
+{'method': 'aisivi', 'steps': 8, 'warmup': 5, 'samples': 500, 'seed': 42, 'device': 'cpu', 'threads': 8}
+2026-12-14 13:34:29 | INFO | sivi | Target type: Langevin_post
+2026-12-14 13:34:29 | WARNING | sivi | 'target_config_path' not found in main_config; using default: configs/targets/Langevin_post.yaml
+2026-12-14 13:34:29 | INFO | sivi | Using target config path: configs/targets/Langevin_post.yaml
+2026-12-14 13:34:29 | INFO | sivi | Artifacts will be saved to: D:\coding\neurips\DIVI\upstream-runs\AISIVI\Langevin_post\20261214_133429
+2026-12-14 13:34:29 | INFO | sivi | Loaded baseline samples from baselines/mcmc/Langevin_post.pt, shape: torch.Size([1000, 100])
+2026-12-14 13:34:29 | INFO | sivi | VI model type: ConditionalGaussianGlobalUniform
+2026-12-14 13:34:29 | INFO | sivi | Using VI model config path: configs/vi_models/ConditionalGaussianGlobalUniform-AISIVI.yaml
+2026-12-14 13:34:33 | INFO | sivi | Gradient clipping enabled with max_norm=10.0
+2026-12-14 13:34:33 | INFO | sivi | Reverse model type: ConditionalRealNVP
+2026-12-14 13:34:33 | INFO | sivi | Using reverse model config path: configs/reverse_models/ConditionalRealNVP-AISIVI-Langevin.yaml
+2026-12-14 13:34:33 | INFO | sivi | Saved full configuration to D:\coding\neurips\DIVI\upstream-runs\AISIVI\Langevin_post\20261214_133429\full_config.yaml.
+2026-12-14 13:34:33 | INFO | sivi | Starting reverse model warmup...
+python : 
+At line:4 char:1
++ python -u DIVI/run_upstream.py aisivi --steps 8 --warmup 5 --threads  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reverse Model Training:   0%|          | 0/5 [00:00<?, ?it/s]
+Reverse Model Training:  20%|##        | 1/5 [00:00<00:01,  3.33it/s]
+Reverse Model Training:  40%|####      | 2/5 [00:00<00:00,  3.79it/s]
+Reverse Model Training:  60%|######    | 3/5 [00:00<00:00,  4.11it/s]
+Reverse Model Training:  80%|########  | 4/5 [00:00<00:00,  4.33it/s]
+Reverse Model Training: 100%|##########| 5/5 [00:01<00:00,  4.47it/s]
+Reverse Model Training: 100%|##########| 5/5 [00:01<00:00,  4.23it/s]
+2026-12-14 13:34:34 | INFO | sivi | Warmup completed for 5 epochs. Total time: 1.188s, Avg epoch time: 0.237609s
+
+Main Training:   0%|          | 0/8 [00:00<?, ?it/s]
+Main Training:  12%|#2        | 1/8 [00:02<00:18,  2.70s/it]
+Main Training:  25%|##5       | 2/8 [00:05<00:17,  2.86s/it]
+Main Training:  38%|###7      | 3/8 [00:08<00:14,  2.84s/it]
+Main Training:  50%|#####     | 4/8 [00:11<00:11,  2.87s/it]
+Main Training:  62%|######2   | 5/8 [00:14<00:08,  2.85s/it]
+Main Training:  75%|#######5  | 6/8 [00:16<00:05,  2.82s/it]
+Main Training:  88%|########7 | 7/8 [00:19<00:02,  2.87s/it]
+Main Training: 100%|##########| 8/8 [00:22<00:00,  2.82s/it]
+Main Training: 100%|##########| 8/8 [00:22<00:00,  2.83s/it]
+2026-12-14 13:34:57 | INFO | sivi | Training completed. Total time: 22.660s, Avg epoch time: 2.832457s
+{
+  "method": "aisivi",
+  "steps": 8,
+  "warmup": 5,
+  "samples": 500,
+  "seed": 42,
+  "device": "cpu",
+  "threads": 8,
+  "drift": "code",
+  "implementation": "upstream",
+  "upstream_revision": "2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f",
+  "torch": "2.9.0+cpu",
+  "reference_draws": 1000,
+  "training_seconds": 23.858084800012875,
+  "elm": -10606.48046875
+}

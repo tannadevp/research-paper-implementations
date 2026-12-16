@@ -1,0 +1,18 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'code', 'warmup': 40, 'steps': 200, 'samples': 4000, 'reference_score': True}
+warmup_seconds=4.227
+step=200 dsm_mse=49.378780
+python : Traceback (most recent call last):
+At line:6 char:1
++ python -u DIVI/reproduce.py --drift code --warmup 40 --steps 200 --sa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\coding\neurips\DIVI\reproduce.py", line 203, in <module>
+    output = ROOT / "results" / 
+f"{args.method}-{args.drift}-{args.seed}-{args.warmup}-{args.steps}-{args.samples}.json"
+        ^^^^^^^^^^^
+  File "D:\coding\neurips\DIVI\reproduce.py", line 177, in train
+    direction = temperature * target_gradient - score(z)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'to'

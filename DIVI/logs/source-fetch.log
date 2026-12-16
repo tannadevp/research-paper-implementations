@@ -1,0 +1,9 @@
+﻿git : Cloning into 'DIVI/upstream'...
+At line:3 char:1
++ git clone https://github.com/VincentWangzt/DIVI.git DIVI/upstream 2>& ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'DIVI/upstream'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+fatal: unable to access 'https://github.com/VincentWangzt/DIVI.git/': Failed to connect to github.com port 443 after 
+285 ms: Could not connect to server

@@ -1,0 +1,15 @@
+{
+  "method": "sivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 4,
+  "drift": "code",
+  "warmup": 0,
+  "steps": 10000,
+  "samples": 100000,
+  "reference_draws": 1000,
+  "warmup_seconds": 1.1100011761300266e-05,
+  "training_seconds": 770.2807307000039,
+  "elm": 57.89115905761719
+}

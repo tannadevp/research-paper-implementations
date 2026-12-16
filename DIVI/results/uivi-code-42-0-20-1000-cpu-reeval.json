@@ -1,0 +1,18 @@
+{
+  "method": "uivi",
+  "steps": 20,
+  "warmup": 0,
+  "samples": 1000,
+  "seed": 42,
+  "device": "cpu",
+  "threads": 1,
+  "diagnose_hmc": null,
+  "evaluate_checkpoint": true,
+  "drift": "code",
+  "implementation": "upstream",
+  "upstream_revision": "2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f",
+  "torch": "2.9.0+cpu",
+  "reference_draws": 1000,
+  "training_seconds": null,
+  "elm": -4358.806640625
+}

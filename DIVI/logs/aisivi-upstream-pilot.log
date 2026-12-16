@@ -1,0 +1,137 @@
+{'method': 'aisivi', 'steps': 20, 'warmup': 20, 'samples': 1000, 'seed': 42, 'device': 'cpu', 'threads': 4}
+python : D:\coding\neurips\DIVI\upstream\ite\cost\x_initialization.py:351: SyntaxWarning: "\s" is an invalid escape 
+sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+At line:4 char:1
++ python -u DIVI/run_upstream.py aisivi --steps 20 --samples 1000 --war ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\coding\neuri...also an option.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  k-nearest neighbors: S \subseteq {1,...,k}.
+D:\coding\neurips\DIVI\upstream\ite\cost\x_kernel.py:232: SyntaxWarning: "\s" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  """ Compute \sum_i k(y1[i,:],y2[i,:]).
+D:\coding\neurips\DIVI\upstream\ite\shared.py:150: SyntaxWarning: "\i" is an invalid escape sequence. Such sequences 
+will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  """ Estimate i_alpha = \int p^{\alpha}(y)dy.
+D:\coding\neurips\DIVI\upstream\ite\shared.py:232: SyntaxWarning: "\i" is an invalid escape sequence. Such sequences 
+will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  """ Estimate d_temp1 = \int p^{\alpha}(u)q^{1-\alpha}(u)du.
+D:\coding\neurips\DIVI\upstream\ite\shared.py:298: SyntaxWarning: "\i" is an invalid escape sequence. Such sequences 
+will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  """ Estimate d_temp2 = \int p^a(u)q^b(u)p(u)du.
+D:\coding\neurips\DIVI\upstream\ite\shared.py:369: SyntaxWarning: "\i" is an invalid escape sequence. Such sequences 
+will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  """ Estimate d_temp3 = \int p(u)q^{a-1}(u)du.
+D:\coding\neurips\DIVI\upstream\ite\cost\base_d.py:188: SyntaxWarning: "\i" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  as \int p^{1/2}(x)q^{1/2}(x)dx = \int p^{-1/2}(x)q^{1/2}(x)
+D:\coding\neurips\DIVI\upstream\ite\cost\base_d.py:339: SyntaxWarning: "\i" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  divergence as \int p^2(x)q^{-1}(x)dx - 1 =
+D:\coding\neurips\DIVI\upstream\ite\cost\base_d.py:435: SyntaxWarning: "\i" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  divergence as \int p^{1/2}(x)q^{1/2}(x)dx =
+D:\coding\neurips\DIVI\upstream\ite\cost\base_h.py:560: SyntaxWarning: "\s" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  In this case the kNN parameter is a set: S \subseteq {1,...,k}).
+D:\coding\neurips\DIVI\upstream\ite\cost\base_k.py:47: SyntaxWarning: "\i" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\i"? A raw string is also an option.
+  kernel as \int p^{rho}(x)q^{rho}(x)dx =
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_h.py:114: SyntaxWarning: "\p" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  The estimation relies on H(y) = -D(y',u) + log(\prod_i(b_i-a_i)),
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_i.py:18: SyntaxWarning: "\p" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  D(f_y,\prod_{m=1}^M f_{y^m}), where I is the Shannon mutual
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_i.py:98: SyntaxWarning: "\p" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  D(f_y,\prod_{m=1}^M f_{y^m}), where I is the chi-square mutual
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_i.py:180: SyntaxWarning: "\p" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  D(f_y,\prod_{m=1}^M f_{y^m}), where I is the L2 mutual
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_i.py:266: SyntaxWarning: "\p" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  D(f_y,\prod_{m=1}^M f_{y^m}), where I is the Renyi mutual
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_i.py:365: SyntaxWarning: "\p" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  D(f_y,\prod_{m=1}^M f_{y^m}), where I is the Tsallis mutual
+D:\coding\neurips\DIVI\upstream\ite\cost\meta_i.py:664: SyntaxWarning: "\s" is an invalid escape sequence. Such 
+sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  The estimation is based on the relation I(y^1,...,y^M) = \sum_{m=1}^M
+2026-12-14 13:33:49 | INFO | sivi | Target type: Langevin_post
+2026-12-14 13:33:49 | WARNING | sivi | 'target_config_path' not found in main_config; using default: configs/targets/Langevin_post.yaml
+2026-12-14 13:33:49 | INFO | sivi | Using target config path: configs/targets/Langevin_post.yaml
+2026-12-14 13:33:49 | INFO | sivi | Artifacts will be saved to: D:\coding\neurips\DIVI\upstream-runs\AISIVI\Langevin_post\20261214_133349
+2026-12-14 13:33:49 | INFO | sivi | Loaded baseline samples from baselines/mcmc/Langevin_post.pt, shape: torch.Size([1000, 100])
+2026-12-14 13:33:49 | INFO | sivi | VI model type: ConditionalGaussianGlobalUniform
+2026-12-14 13:33:49 | INFO | sivi | Using VI model config path: configs/vi_models/ConditionalGaussianGlobalUniform-AISIVI.yaml
+2026-12-14 13:33:52 | INFO | sivi | Gradient clipping enabled with max_norm=10.0
+2026-12-14 13:33:52 | INFO | sivi | Reverse model type: ConditionalRealNVP
+2026-12-14 13:33:52 | INFO | sivi | Using reverse model config path: configs/reverse_models/ConditionalRealNVP-AISIVI-Langevin.yaml
+2026-12-14 13:33:52 | INFO | sivi | Saved full configuration to D:\coding\neurips\DIVI\upstream-runs\AISIVI\Langevin_post\20261214_133349\full_config.yaml.
+2026-12-14 13:33:52 | INFO | sivi | Starting reverse model warmup...
+
+Reverse Model Training:   0%|          | 0/20 [00:00<?, ?it/s]
+Reverse Model Training:   5%|5         | 1/20 [00:00<00:04,  4.26it/s]
+Reverse Model Training:  10%|#         | 2/20 [00:00<00:03,  4.98it/s]
+Reverse Model Training:  15%|#5        | 3/20 [00:00<00:03,  5.40it/s]
+Reverse Model Training:  20%|##        | 4/20 [00:00<00:02,  5.43it/s]
+Reverse Model Training:  25%|##5       | 5/20 [00:00<00:02,  5.51it/s]
+Reverse Model Training:  30%|###       | 6/20 [00:01<00:02,  5.80it/s]
+Reverse Model Training:  35%|###5      | 7/20 [00:01<00:02,  6.06it/s]
+Reverse Model Training:  40%|####      | 8/20 [00:01<00:01,  6.15it/s]
+Reverse Model Training:  45%|####5     | 9/20 [00:01<00:01,  6.32it/s]
+Reverse Model Training:  50%|#####     | 10/20 [00:01<00:01,  6.35it/s]
+Reverse Model Training:  55%|#####5    | 11/20 [00:01<00:01,  6.51it/s]
+Reverse Model Training:  60%|######    | 12/20 [00:01<00:01,  6.72it/s]
+Reverse Model Training:  65%|######5   | 13/20 [00:02<00:01,  6.79it/s]
+Reverse Model Training:  70%|#######   | 14/20 [00:02<00:00,  6.80it/s]
+Reverse Model Training:  75%|#######5  | 15/20 [00:02<00:00,  6.85it/s]
+Reverse Model Training:  80%|########  | 16/20 [00:02<00:00,  6.51it/s]
+Reverse Model Training:  85%|########5 | 17/20 [00:02<00:00,  6.46it/s]
+Reverse Model Training:  90%|######### | 18/20 [00:02<00:00,  6.58it/s]
+Reverse Model Training:  95%|#########5| 19/20 [00:03<00:00,  6.29it/s]
+Reverse Model Training: 100%|##########| 20/20 [00:03<00:00,  6.27it/s]
+Reverse Model Training: 100%|##########| 20/20 [00:03<00:00,  6.19it/s]
+2026-12-14 13:33:56 | INFO | sivi | Warmup completed for 20 epochs. Total time: 3.239s, Avg epoch time: 0.161948s
+
+Main Training:   0%|          | 0/20 [00:00<?, ?it/s]
+Main Training:   5%|5         | 1/20 [00:02<00:51,  2.74s/it]
+Main Training:  10%|#         | 2/20 [00:05<00:47,  2.63s/it]
+Main Training:  15%|#5        | 3/20 [00:07<00:44,  2.63s/it]
+Main Training:  20%|##        | 4/20 [00:10<00:41,  2.58s/it]
+Main Training:  25%|##5       | 5/20 [00:13<00:38,  2.59s/it]
+Main Training:  30%|###       | 6/20 [00:15<00:36,  2.59s/it]
+Main Training:  35%|###5      | 7/20 [00:18<00:32,  2.53s/it]
+Main Training:  40%|####      | 8/20 [00:20<00:30,  2.53s/it]
+Main Training:  45%|####5     | 9/20 [00:23<00:28,  2.59s/it]
+Main Training:  50%|#####     | 10/20 [00:26<00:26,  2.66s/it]
+Main Training:  55%|#####5    | 11/20 [00:28<00:23,  2.59s/it]
+Main Training:  60%|######    | 12/20 [00:30<00:20,  2.53s/it]
+Main Training:  65%|######5   | 13/20 [00:33<00:17,  2.47s/it]
+Main Training:  70%|#######   | 14/20 [00:36<00:15,  2.63s/it]
+Main Training:  75%|#######5  | 15/20 [00:39<00:14,  2.92s/it]
+Main Training:  80%|########  | 16/20 [00:44<00:13,  3.35s/it]
+Main Training:  85%|########5 | 17/20 [00:48<00:10,  3.59s/it]
+Main Training:  90%|######### | 18/20 [00:52<00:07,  3.81s/it]
+Main Training:  95%|#########5| 19/20 [00:56<00:03,  3.93s/it]
+Main Training: 100%|##########| 20/20 [01:01<00:00,  4.03s/it]
+Main Training: 100%|##########| 20/20 [01:01<00:00,  3.06s/it]
+2026-12-14 13:34:57 | INFO | sivi | Training completed. Total time: 61.148s, Avg epoch time: 3.057407s
+{
+  "method": "aisivi",
+  "steps": 20,
+  "warmup": 20,
+  "samples": 1000,
+  "seed": 42,
+  "device": "cpu",
+  "threads": 4,
+  "drift": "code",
+  "implementation": "upstream",
+  "upstream_revision": "2b9ff359fe1e251742ca0d7d5784b4ba4fd1fb7f",
+  "torch": "2.9.0+cpu",
+  "reference_draws": 1000,
+  "training_seconds": 64.40693739999551,
+  "elm": -3138.3359375
+}

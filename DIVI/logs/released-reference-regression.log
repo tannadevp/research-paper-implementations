@@ -1,0 +1,10 @@
+{'audit': False, 'reference_only': True, 'generate_reference': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'code', 'method': 'divi', 'warmup': 2000, 'steps': 10000, 'samples': 320, 'reference_score': False, 'reference_file': None, 'chains': 1000, 'burn_in': 100000, 'retained': 100, 'thin': 20, 'sgld_step_size': 0.0001}
+{
+  "sgld_elm": 74.1855697631836,
+  "sgld_model_draws": 320,
+  "reference_draws": 1000,
+  "reference_metadata": {
+    "drift": "code",
+    "source": "released SGLD draws"
+  }
+}

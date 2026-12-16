@@ -1,0 +1,29 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 4, 'seed': 42, 'drift': 'code', 'method': 'divi', 'warmup': 2000, 'steps': 10000, 'samples': 100000, 'reference_score': True}
+warmup_seconds=295.019
+step=1000 dsm_mse=22.743277
+step=2000 dsm_mse=40.259735
+step=3000 dsm_mse=54.580536
+step=4000 dsm_mse=65.544540
+step=5000 dsm_mse=75.919395
+step=6000 dsm_mse=84.701370
+step=7000 dsm_mse=90.460411
+step=8000 dsm_mse=93.384026
+step=9000 dsm_mse=96.004318
+step=10000 dsm_mse=96.523705
+{
+  "method": "divi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 4,
+  "drift": "code",
+  "warmup": 2000,
+  "steps": 10000,
+  "samples": 100000,
+  "reference_draws": 1000,
+  "warmup_seconds": 295.01917530001083,
+  "training_seconds": 2735.230831000008,
+  "elm": 75.20509338378906,
+  "sgld_elm": 75.3162612915039,
+  "sgld_model_draws": 100000
+}

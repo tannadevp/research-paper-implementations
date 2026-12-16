@@ -1,0 +1,30 @@
+{'audit': False, 'reference_only': False, 'generate_reference': False, 'device': 'cpu', 'threads': 2, 'seed': 42, 'drift': 'paper', 'method': 'ksivi', 'warmup': 0, 'steps': 40, 'samples': 320, 'reference_score': False, 'reference_file': WindowsPath('DIVI/references/paper-smoke.pt'), 'chains': 1000, 'burn_in': 100000, 'retained': 100, 'thin': 20, 'sgld_step_size': 0.0001}
+warmup_seconds=0.000
+step=40 objective=3.167112
+{
+  "method": "ksivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 2,
+  "drift": "paper",
+  "warmup": 0,
+  "steps": 40,
+  "samples": 320,
+  "reference_draws": 32,
+  "reference_metadata": {
+    "drift": "paper",
+    "observation_seed": 2022,
+    "seed": 42,
+    "chains_per_bank": 32,
+    "burn_in": 4000,
+    "retained": 10,
+    "thinning": 20,
+    "step_size": 0.0001,
+    "device": "cpu",
+    "torch": "2.9.0+cpu"
+  },
+  "warmup_seconds": 6.499991286545992e-06,
+  "training_seconds": 0.5643342999974266,
+  "elm": -10026.271484375
+}

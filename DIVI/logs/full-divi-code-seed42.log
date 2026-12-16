@@ -1,0 +1,1 @@
+﻿{'audit': False, 'device': 'cpu', 'threads': 4, 'seed': 42, 'drift': 'code', 'method': 'divi', 'warmup': 2000, 'steps': 10000, 'samples': 100000, 'reference_score': True}

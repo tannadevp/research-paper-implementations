@@ -1,0 +1,6 @@
+﻿{'audit': False, 'reference_only': True, 'device': 'cpu', 'threads': 4, 'seed': 42, 'drift': 'paper', 'method': 'divi', 'warmup': 2000, 'steps': 10000, 'samples': 100000, 'reference_score': False}
+{
+  "sgld_elm": 75.3162612915039,
+  "sgld_model_draws": 100000,
+  "reference_draws": 1000
+}

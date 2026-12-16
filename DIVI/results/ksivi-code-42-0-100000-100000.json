@@ -1,0 +1,15 @@
+{
+  "method": "ksivi",
+  "seed": 42,
+  "device": "cpu",
+  "torch": "2.9.0+cpu",
+  "threads": 4,
+  "drift": "code",
+  "warmup": 0,
+  "steps": 100000,
+  "samples": 100000,
+  "reference_draws": 1000,
+  "warmup_seconds": 8.200004231184721e-06,
+  "training_seconds": 3571.3778629000008,
+  "elm": 75.01473236083984
+}

@@ -1,0 +1,9 @@
+{
+  "method": "uivi",
+  "seed": 42,
+  "training_steps": 10000,
+  "updates_with_acceptance": 0,
+  "mean_acceptance": 0.0,
+  "max_acceptance": 0.0,
+  "max_mean_movement": 0.0
+}
