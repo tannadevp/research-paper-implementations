@@ -1,15 +1,7 @@
----
-title: Curvature-Adaptive FTPL Reproduction
-sdk: static
-app_file: index.html
-tags:
-  - neurips
-  - reproducibility
----
-
 # Curvature-Adaptive FTPL for Online Optimization
 
-Independent CPU reproduction of Figure 1(a–e) of [arXiv:2606.02948](https://arxiv.org/abs/2606.02948). The [hackathon claim list](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/papers) gives approximate read-offs of 65 for AdaFTPL and 255 for fixed-scale FTPL at 3,000 rounds with all losses strongly convex.
+Independent CPU reproduction of Figure 1(a–e) of [arXiv:2606.02948](https://arxiv.org/abs/2606.02948).  
+Claims: Approximate read-offs of 65 for AdaFTPL and 255 for fixed-scale FTPL at 3,000 rounds with all losses strongly convex.
 
 ## Run the experiment
 
@@ -31,10 +23,6 @@ The script creates a fresh directory under `runs/`. Each completed run writes co
 - Each horizon compares cumulative online loss with the loss of one fixed box-constrained action over all rounds through that horizon. A separate audit enumerates endpoints and a feasible stationary candidate per coordinate, scores them directly in the original per-round loss expression, and checks both the oracle action and the expanded-polynomial value. The raw CSV stores both loss terms and their difference.
 - The paper gives the symbolic box width `D` and the condition `r > 0` for the starting noise floor. It does not report numerical values for these or the random seeds in the simulation section. The primary run uses `D=1`, `r=1`, `L=1`, and seed `20261206`. Horizons share sequence prefixes within a trial. The run also shares the underlying random draws across the five sign probabilities. Each method sees the same losses at a given setting.
 - Sensitivity runs retain 3,000 rounds and 10 trials at `p+=1`, evaluating every 25th horizon plus horizon 1. They vary the floor or the box width individually.
-
-## Interactive explainer
-
-Serve the folder with `py -3.11 -m http.server 8000` and open `http://localhost:8000`. The explainer reads the saved mean-regret CSV. Its probability selector shows how the curvature of the loss sequence changes the three curves. The horizon slider exposes each method's mean regret and standard error at that point.
 
 ## Results and verdict
 
@@ -178,12 +166,3 @@ py -3.11 audit_scale.py
 
 Verdict: partial reproduction; full Figure 1 comparison inconclusive. The floor r is not reported in the paper; r = 11.5 was calibrated to the p₊ = 1 target, so the match there is not independent confirmation. Read the p₊ = 0.75 result from the tables above.
 <!-- results:end -->
-## Submission checklist
-
-- [x] End-to-end script and pinned environment
-- [x] CPU run logs, raw trials, aggregate results and hindsight audit
-- [x] Local interactive explainer
-- [ ] Entrant-written explanation for the Explainer README, covering which concept they found confusing, why they chose it and how the Space explains it
-- [ ] Review and redact the project agent trace, then publish it as a Hugging Face Hub dataset
-- [ ] Publish the artifacts in one public Space for arXiv:2606.02948
-- [ ] Entrant writes their own takeaway and submits the Space, trace, verdict and Explainer entry
