@@ -1,0 +1,54 @@
+{"rounds": 3000, "step": 100, "repeats": 50, "seed": 20261207, "width": 1.0, "floor": 13.0, "schedule_constant": 125.0, "p_plus": [1.0], "timestamp_utc": "20261206T122812344385Z", "dimension": 10, "horizons": [1, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000], "python": "3.11.0", "platform": "Windows", "machine": "AMD64", "packages": {"numpy": "2.4.6", "matplotlib": "3.11.2", "contourpy": "1.3.3", "cycler": "0.12.1", "fonttools": "4.68.0", "kiwisolver": "1.5.1", "packaging": "26.3", "pillow": "13.0.0", "pyparsing": "3.3.3", "python-dateutil": "4.0.0"}}
+Box oracle and scale minimization checks passed.
+p=1 trial=0 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.6225, 260.3494, 67.0417] rho_final=13 max_audit_error=1.14e-12
+p=1 trial=1 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.3263, 258.8092, 64.0345] rho_final=13 max_audit_error=5.68e-13
+p=1 trial=2 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4413, 255.4588, 64.6119] rho_final=13 max_audit_error=1.82e-12
+p=1 trial=3 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7694, 258.5972, 66.7508] rho_final=13 max_audit_error=1.14e-12
+p=1 trial=4 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7309, 253.2551, 62.6389] rho_final=13 max_audit_error=2.27e-12
+p=1 trial=5 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4896, 247.0438, 60.1274] rho_final=13 max_audit_error=1.08e-12
+p=1 trial=6 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5833, 259.9038, 65.6416] rho_final=13 max_audit_error=1.02e-12
+p=1 trial=7 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7146, 260.7751, 65.0481] rho_final=13 max_audit_error=1.19e-12
+p=1 trial=8 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.6227, 254.5111, 64.7096] rho_final=13 max_audit_error=1.71e-12
+p=1 trial=9 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.6637, 261.3328, 175.0013] rho_final=35.3553 max_audit_error=6.25e-13
+p=1 trial=10 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.3359, 243.2321, 59.9821] rho_final=13 max_audit_error=1.25e-12
+p=1 trial=11 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.8197, 262.4089, 67.8362] rho_final=13 max_audit_error=8.53e-13
+p=1 trial=12 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.3699, 252.3511, 61.7817] rho_final=13 max_audit_error=1.08e-12
+p=1 trial=13 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4404, 255.7543, 65.9302] rho_final=13 max_audit_error=1.14e-12
+p=1 trial=14 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.6927, 258.1785, 66.7692] rho_final=13 max_audit_error=9.09e-13
+p=1 trial=15 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4515, 254.9604, 65.6211] rho_final=13 max_audit_error=5.68e-13
+p=1 trial=16 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5632, 267.1603, 69.0132] rho_final=13 max_audit_error=1.14e-12
+p=1 trial=17 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7511, 254.2094, 64.857] rho_final=13 max_audit_error=1.59e-12
+p=1 trial=18 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4418, 251.3744, 64.8772] rho_final=13 max_audit_error=1.59e-12
+p=1 trial=19 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.8254, 255.5824, 65.4961] rho_final=13 max_audit_error=1.71e-12
+p=1 trial=20 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5847, 254.1991, 64.5027] rho_final=13 max_audit_error=1.08e-12
+p=1 trial=21 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.9514, 257.2019, 64.8009] rho_final=13 max_audit_error=1.25e-12
+p=1 trial=22 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.3923, 255.2464, 166.9849] rho_final=35.3553 max_audit_error=1.08e-12
+p=1 trial=23 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4696, 252.2251, 65.0] rho_final=13 max_audit_error=7.96e-13
+p=1 trial=24 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.8701, 250.6711, 64.9492] rho_final=13 max_audit_error=6.82e-13
+p=1 trial=25 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.6314, 260.1555, 67.2977] rho_final=13 max_audit_error=2.61e-12
+p=1 trial=26 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4312, 255.3544, 69.601] rho_final=13 max_audit_error=2.05e-12
+p=1 trial=27 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4418, 254.3369, 65.8961] rho_final=13 max_audit_error=2.27e-12
+p=1 trial=28 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4257, 263.253, 69.328] rho_final=13 max_audit_error=7.96e-13
+p=1 trial=29 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.8633, 259.4838, 66.842] rho_final=13 max_audit_error=1.14e-12
+p=1 trial=30 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5037, 249.672, 62.023] rho_final=13 max_audit_error=1.02e-12
+p=1 trial=31 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5947, 249.6554, 59.9921] rho_final=13 max_audit_error=9.66e-13
+p=1 trial=32 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5934, 246.6383, 64.4617] rho_final=13 max_audit_error=1.25e-12
+p=1 trial=33 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5619, 261.9754, 68.9393] rho_final=13 max_audit_error=7.96e-13
+p=1 trial=34 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7575, 254.0174, 169.9953] rho_final=35.3553 max_audit_error=9.09e-13
+p=1 trial=35 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.8548, 252.7084, 66.3132] rho_final=13 max_audit_error=1.25e-12
+p=1 trial=36 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4332, 250.8089, 64.1038] rho_final=13 max_audit_error=1.02e-12
+p=1 trial=37 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7117, 259.1512, 68.9981] rho_final=13 max_audit_error=2.16e-12
+p=1 trial=38 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5418, 258.469, 64.9999] rho_final=13 max_audit_error=1.36e-12
+p=1 trial=39 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.5667, 248.5306, 63.0461] rho_final=13 max_audit_error=2.16e-12
+p=1 trial=40 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.8137, 249.5514, 64.9605] rho_final=13 max_audit_error=9.66e-13
+p=1 trial=41 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.651, 248.5033, 63.8687] rho_final=13 max_audit_error=1.71e-12
+p=1 trial=42 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7454, 260.8569, 67.9728] rho_final=13 max_audit_error=7.96e-13
+p=1 trial=43 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4275, 250.9573, 64.1771] rho_final=13 max_audit_error=1.36e-12
+p=1 trial=44 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.7596, 248.5181, 62.7415] rho_final=13 max_audit_error=1.02e-12
+p=1 trial=45 T=3000 regret (FTL, FTPL, AdaFTPL)=[3.0602, 247.9413, 63.7869] rho_final=13 max_audit_error=1.14e-12
+p=1 trial=46 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.849, 257.5757, 65.4391] rho_final=13 max_audit_error=7.96e-13
+p=1 trial=47 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.6246, 258.6819, 67.5482] rho_final=13 max_audit_error=1.02e-12
+p=1 trial=48 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.4892, 251.2569, 64.4765] rho_final=13 max_audit_error=6.82e-13
+p=1 trial=49 T=3000 regret (FTL, FTPL, AdaFTPL)=[2.3563, 257.1632, 66.789] rho_final=13 max_audit_error=6.82e-13
+p=1 endpoint mean=[2.6123, 255.0002, 71.5521] SE=[0.0249, 0.7184, 3.5931] paired FTPL - AdaFTPL=183.4481 SE=3.5451
+PASS: all hindsight audits and artifact generation completed.

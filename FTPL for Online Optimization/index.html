@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Does adapting to curvature lower FTPL regret? | Figure 1 reproduction
+    </title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #28221b;
+        --muted: #655a4c;
+        --rule: #dbcfbf;
+        --beige: #f6f0e6;
+        --accent: #654726;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font:
+          18px/1.6 "Times New Roman",
+          Times,
+          serif;
+      }
+      main {
+        width: min(1040px, calc(100% - 2rem));
+        margin: auto;
+        padding-bottom: 4rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+      }
+      header {
+        padding: 3.5rem 0 1.7rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        font-weight: 500;
+        line-height: 1.04;
+        max-width: 22ch;
+        margin: 0;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+        font-weight: 500;
+        line-height: 1.15;
+      }
+      p {
+        max-width: 88ch;
+      }
+      .claim,
+      .verdict,
+      thead,
+      .mechanism {
+        background: var(--beige);
+      }
+      .claim {
+        border-left: 3px solid var(--accent);
+        padding: 1.2rem 1.5rem;
+        margin: 1.5rem 0;
+      }
+      .claim p {
+        margin: 0;
+      }
+      .verdict {
+        padding: 1rem 1.25rem;
+      }
+      nav {
+        border-block: 1px solid var(--rule);
+        padding: 1rem 0;
+      }
+      nav ol {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem 1.5rem;
+        margin: 0;
+        padding: 0;
+      }
+      section.chapter {
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .mechanism,
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        gap: 1.2rem;
+      }
+      .mechanism {
+        list-style: none;
+        padding: 1.1rem 1.3rem;
+      }
+      .mechanism strong {
+        display: block;
+      }
+      figure {
+        margin: 1.5rem 0;
+      }
+      .pair figure {
+        margin: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      figcaption,
+      small,
+      .missing {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .scroll {
+        overflow-x: auto;
+        margin: 1rem 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      caption {
+        text-align: left;
+        font-weight: 700;
+        padding-bottom: 0.5rem;
+      }
+      th,
+      td {
+        padding: 0.45rem 0.7rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.3rem;
+        align-items: end;
+      }
+      .controls label {
+        display: grid;
+      }
+      select {
+        font: inherit;
+        max-width: 100%;
+      }
+      input {
+        accent-color: var(--accent);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 320px;
+      }
+      dt {
+        font-weight: 700;
+        font-size: 1.18rem;
+      }
+      dd {
+        margin: 0.2rem 0 1.3rem;
+        max-width: 85ch;
+      }
+      details {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      summary {
+        font-weight: 700;
+        cursor: pointer;
+      }
+      pre {
+        background: var(--beige);
+        padding: 0.8rem;
+        max-height: 20rem;
+        overflow: auto;
+        font-size: 0.75rem;
+      }
+      code {
+        overflow-wrap: anywhere;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top">
+      <header>
+        <p>Curvature-adaptive FTPL · NeurIPS 2026 reproduction</p>
+        <h1>
+          Does adapting the noise to curvature lower regret in online
+          optimization?
+        </h1>
+      </header>
+
+      <section class="claim">
+        <h2>Claim:</h2>
+        <p>
+          <strong
+            >At 3,000 rounds with every loss strongly convex, AdaFTPL reaches a
+            regret of about 65 and fixed-scale FTPL about 255.</strong
+          >
+          <a href="https://arxiv.org/html/2606.02948v1#S5"
+            >Paper, Figure 1(e)</a
+          >
+        </p>
+      </section>
+
+      <nav aria-label="Report index">
+        <ol>
+          <li><a href="#paper">What the paper says</a></li>
+          <li><a href="#test">What was tested</a></li>
+          <li><a href="#logs">Run history and logs</a></li>
+          <li><a href="#gaps">Gaps and next tests</a></li>
+          <li><a href="#verdict">Final verdict</a></li>
+          <li><a href="#sources">Code and references</a></li>
+        </ol>
+      </nav>
+
+      <section id="paper" class="chapter">
+        <h2>What the paper says</h2>
+        <p>
+          A learner picks an action each round, then sees a loss. Regret is its
+          total loss minus the loss of the best single action chosen in
+          hindsight. Follow-the-Perturbed-Leader (FTPL) adds random noise before
+          picking the best action so far. The paper asks whether the size of
+          that noise can adapt to how strongly the losses curve.
+        </p>
+        <ol class="mechanism">
+          <li>
+            <strong>Measure curvature</strong> Track the ℓ₁ strong convexity of
+            the cumulative loss.
+          </li>
+          <li>
+            <strong>Set the noise scale</strong> Equation (8) picks a
+            non-decreasing scale, at least r, from past curvature only.
+          </li>
+          <li>
+            <strong>Compare regret</strong> FTL adds no noise, FTPL uses √T, and
+            AdaFTPL uses the adaptive scale.
+          </li>
+        </ol>
+        <p>
+          Five panels raise p₊, the chance that a loss curves upward, from 0 to
+          1. The paper reports 10-run averages. It says AdaFTPL does much better
+          than FTPL at p₊ = 0.75 and 1.
+        </p>
+        <figure>
+          <img
+            src="assets/paper-figure-1a-d.png"
+            alt="Paper Figure 1 panels a to d"
+          />
+          <figcaption>
+            <strong>Published result, panels (a)–(d).</strong>
+          </figcaption>
+        </figure>
+        <div class="pair">
+          <figure>
+            <img
+              src="assets/paper-figure-1e.png"
+              alt="Paper Figure 1 panel e"
+            />
+            <figcaption>
+              <strong>Published result, panel (e).</strong> p₊ = 1.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="assets/reproduction-figure-1e.png"
+              alt="Primary reproduction at p plus 1"
+            />
+            <figcaption><strong>Our primary run</strong> at r = 1.</figcaption>
+          </figure>
+        </div>
+        <small
+          >Paper figures cropped from Charikar, Pabbaraju and Tewari,
+          arXiv:2606.02948,
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+          >.</small
+        >
+      </section>
+
+      <section id="test" class="chapter">
+        <h2>What was tested</h2>
+        <p>
+          A CPU simulator draws signed quadratic losses in 10 dimensions and
+          solves each step exactly. The paper gives no value for the noise floor
+          r, the box width D, or the seeds. We use D = 1. The floor r = 11.5 was
+          <strong>calibrated to the p₊ = 1 target</strong>, so agreement there
+          is not independent confirmation.
+        </p>
+        <div class="scroll">
+          <table>
+            <caption>
+              200 fresh trials, T = 3,000, r = 11.5 (mean ± standard error)
+            </caption>
+            <thead>
+              <tr>
+                <th>p₊</th>
+                <th>FTL</th>
+                <th>FTPL</th>
+                <th>AdaFTPL</th>
+                <th>FTPL − AdaFTPL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0</td>
+                <td>37.33 ± 0.61</td>
+                <td>35.38 ± 1.13</td>
+                <td>35.05 ± 1.16</td>
+                <td>0.32 ± 0.41</td>
+              </tr>
+              <tr>
+                <td>0.25</td>
+                <td>37.09 ± 0.59</td>
+                <td>34.81 ± 1.07</td>
+                <td>34.67 ± 1.13</td>
+                <td>0.14 ± 0.38</td>
+              </tr>
+              <tr>
+                <td>0.5</td>
+                <td>43.32 ± 0.61</td>
+                <td>44.01 ± 1.39</td>
+                <td>43.84 ± 1.48</td>
+                <td>0.17 ± 0.44</td>
+              </tr>
+              <tr>
+                <td>0.75</td>
+                <td>5.64 ± 0.09</td>
+                <td>235.94 ± 0.44</td>
+                <td>249.41 ± 10.45</td>
+                <td>−13.46 ± 10.52</td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>2.59 ± 0.01</td>
+                <td>255.22 ± 0.26</td>
+                <td>62.20 ± 1.49</td>
+                <td>193.02 ± 1.47</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img
+            src="runs/scale-jump-audit/paper-comparison.png"
+            alt="Reproduced and published curves at p plus 0.75 and 1"
+          />
+          <figcaption>
+            <strong>Direct comparison.</strong> Solid lines are 200-trial means.
+            Dashed lines are Figure 1 read-offs.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="runs/figure1/mean_regret.png"
+            alt="Five-panel primary reproduction"
+          />
+          <figcaption>
+            <strong>All five panels,</strong> primary run at r = 1, 10 trials.
+          </figcaption>
+        </figure>
+
+        <h3>Explore the curves</h3>
+        <div class="controls">
+          <label
+            >Run<select id="run">
+              <option value="fresh-all-panels-11p5">
+                Fresh, r = 11.5, 200 trials
+              </option>
+              <option value="matched-fresh-floor-1">
+                Matched, r = 1, 200 trials
+              </option>
+              <option value="figure1">Primary, r = 1, 10 trials</option>
+              <option value="floor-0p1">r = 0.1</option>
+              <option value="floor-10">r = 10</option>
+              <option value="width-2">D = 2</option>
+              <option value="precision-floor-13">r = 13, 50 trials</option>
+            </select></label
+          >
+          <label
+            >p₊<select id="p">
+              <option>0</option>
+              <option>0.25</option>
+              <option>0.5</option>
+              <option>0.75</option>
+              <option selected>1</option>
+            </select></label
+          >
+          <label
+            ><span>Horizon <output id="hv">3000</output></span
+            ><input id="h" type="range" min="1" max="3000" value="3000"
+          /></label>
+        </div>
+        <p id="status" role="status"></p>
+        <canvas
+          id="chart"
+          role="img"
+          aria-label="Mean regret by horizon"
+        ></canvas>
+        <p id="readout"></p>
+        <small
+          >FTL is blue, FTPL brown, AdaFTPL green. Dashed lines are paper
+          read-offs (p₊ = 0.75 and 1 only).</small
+        >
+
+        <h3>Why the noise scale matters</h3>
+        <p>
+          In round two, Equation (8) minimises min{12,500/ρ, 2/S₁} + 10ρ. A very
+          small first curvature S₁ makes ρ = √1250 ≈ 35.36 the best choice. The
+          scale never decreases, so one nearly flat early loss can keep the
+          noise large for the whole run.
+        </p>
+        <figure>
+          <img
+            src="runs/scale-jump-audit/curvature-and-scale.png"
+            alt="Curvature, noise scale and regret over rounds"
+          />
+          <figcaption>
+            <strong>Curvature, scale and regret</strong> at p₊ = 0.75 and 1.
+          </figcaption>
+        </figure>
+        <div class="scroll" id="jumps"></div>
+
+        <h3>Which floor matches both panels?</h3>
+        <p>
+          None of the seven tested floors did (100 trials each, seed 20261216).
+        </p>
+        <canvas
+          id="sweep"
+          role="img"
+          aria-label="AdaFTPL regret against noise floor; values in the table below"
+        ></canvas>
+        <small
+          >Green is p₊ = 1, brown is p₊ = 0.75. Dashed lines are the paper’s
+          66.52 and 119.16.</small
+        >
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Floor r</th>
+                <th>0.1</th>
+                <th>1</th>
+                <th>5</th>
+                <th>11.5</th>
+                <th>20</th>
+                <th>35</th>
+                <th>55</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>p₊ = 0.75</td>
+                <td>251.54</td>
+                <td>252.41</td>
+                <td>256.98</td>
+                <td>264.26</td>
+                <td>273.55</td>
+                <td>288.90</td>
+                <td>317.02</td>
+              </tr>
+              <tr>
+                <td>p₊ = 1</td>
+                <td>15.14</td>
+                <td>18.81</td>
+                <td>36.77</td>
+                <td>67.28</td>
+                <td>105.29</td>
+                <td>168.59</td>
+                <td>256.31</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Does the curvature calculation matter?</h3>
+        <figure>
+          <img
+            src="assets/paired-curvature.png"
+            alt="Exact modulus against lower bound"
+          />
+          <figcaption>
+            100 matched trials at r = 1. Switching to the lower bound 2
+            min(Aᵢ)/d raised the mean by 24.13 ± 4.18 at p₊ = 0.75 and 34.65 ±
+            6.79 at p₊ = 1.
+          </figcaption>
+        </figure>
+        <div class="scroll">
+          <table>
+            <caption>
+              A looser ℓ₂ measure, outside the paper’s definition
+            </caption>
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>p₊ = 0.75</th>
+                <th>p₊ = 1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Exact, r = 1</td>
+                <td>245.78 ± 11.85</td>
+                <td>12.29 ± 1.97</td>
+              </tr>
+              <tr>
+                <td>ℓ₂, r = 1</td>
+                <td>244.83 ± 11.79</td>
+                <td>11.45 ± 1.79</td>
+              </tr>
+              <tr>
+                <td>Exact, r = 11.5</td>
+                <td>259.01 ± 10.57</td>
+                <td>62.31 ± 1.47</td>
+              </tr>
+              <tr>
+                <td>ℓ₂, r = 11.5</td>
+                <td>257.54 ± 10.54</td>
+                <td>61.18 ± 1.24</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="logs" class="chapter">
+        <h2>Run history and logs</h2>
+        <ol>
+          <li>
+            <strong>Primary run (r = 1).</strong> FTPL matched at 254.36.
+            AdaFTPL ended at 7.61, not 65. All 150,000 hindsight checks passed.
+          </li>
+          <li>
+            <strong>Sensitivity.</strong> The floor changes AdaFTPL strongly.
+            Doubling D doubles both regrets.
+          </li>
+          <li>
+            <strong>Calibration at r = 13.</strong> 65.28 on the original
+            trials, but 71.55 ± 3.59 on 50 fresh ones.
+          </li>
+          <li>
+            <strong>Curvature comparison.</strong> Neither valid curvature input
+            recovered both panels.
+          </li>
+          <li>
+            <strong>r = 11.5.</strong> 62.73 ± 2.14 on 100 fresh trials, then
+            62.20 ± 1.49 on 200.
+          </li>
+          <li>
+            <strong>Follow-ups.</strong> ℓ₂ curvature, floor sweep and reused
+            noise did not close the p₊ = 0.75 gap.
+          </li>
+        </ol>
+        <h3>Full experiment archive</h3>
+        <p>Open a run to load its log and settings.</p>
+        <div id="archive"></div>
+      </section>
+
+      <section id="gaps" class="chapter">
+        <h2>Gaps and next tests</h2>
+        <dl>
+          <dt>The p₊ = 0.75 separation did not reproduce.</dt>
+          <dd>
+            The paper shows 119.16 for AdaFTPL; we get 249.41. At r = 11.5, only
+            0.17% of resampled 10-trial gaps were as large as the paper's.<br />
+            <strong>Plan:</strong> ask the authors for code, seeds and per-run
+            values, then replay their losses through our solver and compare the
+            scale schedules round by round.
+          </dd>
+          <dt>The noise floor r is unreported.</dt>
+          <dd>
+            Our match at p₊ = 1 depends on choosing r = 11.5.<br />
+            <strong>Plan:</strong> request the authors’ r. Until then, report
+            the whole floor sweep and label the match as calibrated.
+          </dd>
+          <dt>The box width D and seeds are unreported.</dt>
+          <dd>
+            D = 1 is supported by the FTPL match. <br />
+            <strong>Plan:</strong> confirm D with the authors, and keep
+            reporting large fresh-seed batches instead of searching for a
+            favourable 10-run seed set.
+          </dd>
+          <dt>Noise redraws may differ from the authors’ code.</dt>
+          <dd>
+            Algorithm 1 redraws noise each round; the proof reuses one draw. We
+            tested reuse on 200 trials. At p₊ = 0.75, AdaFTPL averaged 242.10 (r
+            = 1) and 254.11 (r = 11.5), so it does not close the gap. <br />
+            <strong>Plan:</strong> confirm which version the authors ran.
+          </dd>
+          <dt>Only 3,000 rounds were run.</dt>
+          <dd>
+            This cannot establish O(log T) or O(√T) rates. <br />
+            <strong>Plan:</strong> run T = 10,000 and 30,000 with fewer trials
+            at p₊ = 0.75 and 1, and plot regret against log T and √T.
+          </dd>
+          <dt>Panels (f)–(h) were not run.</dt>
+          <dd>
+            <strong>Plan:</strong> add the curvature switch at round 1,000 and
+            the one-dimensional alternating sequence. The paper does not give
+            the coefficient scaling for (f) and (g), so we will state the value
+            we choose and vary it.
+          </dd>
+          <dt>Paper values are approximate.</dt>
+          <dd>
+            They are read from plotted lines, and panels (a)–(c) were not
+            digitised. <strong>Plan:</strong> digitise those panels and set an
+            equivalence margin before claiming the methods match.
+          </dd>
+        </dl>
+      </section>
+
+      <section id="verdict" class="chapter">
+        <h2>Final verdict</h2>
+        <div class="verdict">
+          <p>
+            <strong>Partial reproduction.</strong> At p₊ = 1, the 65 versus 255
+            comparison reproduced on fresh trials with a calibrated floor. At p₊
+            = 0.75, the reported advantage did not reproduce under the stated
+            setup with D = 1.
+          </p>
+          <p>
+            The full Figure 1 comparison is inconclusive. This is not a
+            refutation, and it says nothing against the paper’s theorems.
+          </p>
+        </div>
+      </section>
+
+      <section id="sources" class="chapter">
+        <h2>Source code and references</h2>
+        <ul>
+          <li>
+            <a href="reproduce.py">reproduce.py</a>: algorithms and experiment
+            runner
+          </li>
+          <li>
+            <a href="audit_scale.py">audit_scale.py</a>: scale-jump audit and
+            paper comparison
+          </li>
+          <li>
+            <a href="paired_curvature.py">paired_curvature.py</a>: matched
+            curvature comparison
+          </li>
+          <li>
+            <a href="diagnose_curvature.py">diagnose_curvature.py</a>: ℓ₂
+            curvature test
+          </li>
+          <li>
+            <a href="floor_sweep.py">floor_sweep.py</a>: noise floor sweep
+          </li>
+          <li>
+            <a href="noise_reuse.py">noise_reuse.py</a>: reused-noise test
+          </li>
+          <li>
+            <a href="README.md">README</a>,
+            <a href="requirements.txt">requirements</a>
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2606.02948"
+              >Charikar, Pabbaraju and Tewari, arXiv:2606.02948</a
+            >
+          </li>
+        </ul>
+        <a href="#top">Back to top</a>
+      </section>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        colors = { FTL: "#365f91", FTPL: "#ad5e22", AdaFTPL: "#406a53" };
+      document.querySelectorAll("img").forEach(
+        (i) =>
+          (i.onerror = () => {
+            const p = document.createElement("p");
+            p.className = "missing";
+            p.textContent = "Missing file: " + i.getAttribute("src");
+            i.replaceWith(p);
+          }),
+      );
+      async function text(path) {
+        const r = await fetch(path);
+        if (!r.ok) throw Error("Could not load " + path);
+        return r.text();
+      }
+      const rows = (t) =>
+        t
+          .trim()
+          .split(/\r?\n/)
+          .slice(1)
+          .map((l) => l.split(","));
+
+      function plot(canvas, lines, xs) {
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight,
+          d = devicePixelRatio || 1,
+          c = canvas.getContext("2d");
+        canvas.width = w * d;
+        canvas.height = h * d;
+        c.scale(d, d);
+        c.font = "14px Times New Roman";
+        const top =
+          Math.max(1, ...lines.flatMap((l) => l.pts.map((p) => p[1]))) * 1.08;
+        const x = (v) => 45 + (v / xs) * (w - 60),
+          y = (v) => 10 + (1 - v / top) * (h - 40);
+        c.fillStyle = "#655a4c";
+        c.strokeStyle = "#dbcfbf";
+        for (let k = 0; k <= 4; k++) {
+          const v = (top * k) / 4;
+          c.beginPath();
+          c.moveTo(45, y(v));
+          c.lineTo(w - 15, y(v));
+          c.stroke();
+          c.fillText(v.toFixed(0), 8, y(v) + 4);
+        }
+        c.fillText("0", 45, h - 8);
+        c.fillText(xs, w - 40, h - 8);
+        for (const l of lines) {
+          c.beginPath();
+          c.strokeStyle = l.color;
+          c.lineWidth = 2;
+          c.setLineDash(l.dash ? [6, 4] : []);
+          l.pts.forEach((p) => c.lineTo(x(p[0]), y(p[1])));
+          c.stroke();
+        }
+      }
+
+      let data = [],
+        paper = [],
+        request = 0;
+      function draw() {
+        const p = +$("#p").value,
+          t = +$("#h").value,
+          lines = [],
+          out = [];
+        $("#hv").value = t;
+        for (const [name, color] of Object.entries(colors)) {
+          const all = data.filter((r) => +r[0] === p && r[2] === name);
+          if (!all.length) continue;
+          const pts = all.filter((r) => +r[1] <= t).map((r) => [+r[1], +r[3]]);
+          lines.push({ color, pts });
+          const last = all.filter((r) => +r[1] <= t).pop();
+          out.push(
+            `${name} ${(+last[3]).toFixed(2)} ± ${(+last[5]).toFixed(2)} (round ${last[1]})`,
+          );
+          const ref = paper
+            .filter((r) => +r[0] === p && r[2] === name)
+            .map((r) => [+r[1], +r[3]]);
+          if (ref.length) lines.push({ color, dash: true, pts: ref });
+        }
+        plot($("#chart"), lines, 3000);
+        $("#readout").textContent =
+          out.join("; ") || "This run has no data for that p₊.";
+      }
+      async function load() {
+        const id = ++request;
+        $("#status").textContent = "Loading…";
+        try {
+          const t = await text(`runs/${$("#run").value}/mean_regret.csv`);
+          if (id !== request) return;
+          data = rows(t);
+          $("#status").textContent = "";
+        } catch (e) {
+          if (id !== request) return;
+          data = [];
+          $("#status").textContent =
+            e.message +
+            ". Serve this folder with: py -3.11 -m http.server 8000";
+        }
+        draw();
+      }
+      function sweep() {
+        const r = [0.1, 1, 5, 11.5, 20, 35, 55],
+          line = (v, color) => ({ color, pts: r.map((x, i) => [x, v[i]]) }),
+          ref = (v, color) => ({
+            color,
+            dash: true,
+            pts: [
+              [0, v],
+              [55, v],
+            ],
+          });
+        plot(
+          $("#sweep"),
+          [
+            line(
+              [251.54, 252.41, 256.98, 264.26, 273.55, 288.9, 317.02],
+              colors.FTPL,
+            ),
+            line(
+              [15.14, 18.81, 36.77, 67.28, 105.29, 168.59, 256.31],
+              colors.AdaFTPL,
+            ),
+            ref(119.16, colors.FTPL),
+            ref(66.52, colors.AdaFTPL),
+          ],
+          55,
+        );
+      }
+
+      text("runs/scale-jump-audit/summary.json")
+        .then((t) => {
+          const s = JSON.parse(t),
+            body = ["0", "0.25", "0.5", "0.75", "1"]
+              .map((p) => {
+                const g = s[p] || s[(+p).toFixed(1)],
+                  q = g.scale;
+                return `<tr><td>${p}</td><td>${q.jumped}</td><td>${q.at_floor}</td><td>${q.first_jump_median_round ?? "none"}</td><td>${q.jumped_regret?.mean.toFixed(2) ?? "none"}</td><td>${q.at_floor_regret?.mean.toFixed(2) ?? "none"}</td></tr>`;
+              })
+              .join("");
+          $("#jumps").innerHTML =
+            `<table><caption>Scale jumps at r = 11.5</caption><thead><tr><th>p₊</th><th>Jumped</th><th>Stayed</th><th>Median first jump round</th><th>Regret, jumped</th><th>Regret, stayed</th></tr></thead><tbody>${body}</tbody></table>`;
+        })
+        .catch(
+          () =>
+            ($("#jumps").textContent =
+              "Run audit_scale.py and serve the folder to see the scale-jump table."),
+        );
+
+      for (const name of [
+        "figure1",
+        "floor-0p1",
+        "floor-10",
+        "width-2",
+        "calibration-floor-13",
+        "heldout-primary",
+        "heldout-floor-13",
+        "precision-floor-13",
+        "paired-curvature-exact",
+        "paired-curvature-lower-bound",
+        "fresh-floor-11p5",
+        "matched-floor-11p5-p075",
+        "fresh-all-panels-11p5",
+        "matched-fresh-floor-1",
+        "smoke",
+        "smoke-verified",
+      ]) {
+        const d = document.createElement("details"),
+          base = `runs/${name}/`;
+        d.innerHTML =
+          `<summary>${name}</summary><p>` +
+          [
+            "run.log",
+            "config.json",
+            "trial_regret.csv",
+            "mean_regret.csv",
+            "mean_regret.png",
+          ]
+            .map((f) => `<a href="${base + f}">${f}</a>`)
+            .join(" · ") +
+          "</p><pre>Loading…</pre>";
+        d.ontoggle = async () => {
+          if (!d.open || d.dataset.done) return;
+          d.dataset.done = 1;
+          const parts = await Promise.all(
+            ["config.json", "run.log"].map((f) =>
+              text(base + f).catch((e) => e.message),
+            ),
+          );
+          d.querySelector("pre").textContent = parts.join("\n\n");
+        };
+        $("#archive").append(d);
+      }
+
+      text("assets/paper-figure-1d-e-read-offs.csv")
+        .then((t) => {
+          paper = rows(t);
+          draw();
+        })
+        .catch(() => {});
+      $("#run").onchange = load;
+      $("#p").onchange = draw;
+      $("#h").oninput = draw;
+      addEventListener("resize", () => {
+        draw();
+        sweep();
+      });
+      load();
+      sweep();
+    </script>
+  </body>
+</html>

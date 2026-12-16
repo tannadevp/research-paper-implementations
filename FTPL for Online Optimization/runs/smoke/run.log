@@ -1,0 +1,17 @@
+﻿Traceback (most recent call last):
+  File "<project>\reproduce.py", line 219, in main
+    packages={dep: version(dep) for dep in DEPENDENCIES})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\reproduce.py", line 219, in <dictcomp>
+    packages={dep: version(dep) for dep in DEPENDENCIES})
+                   ^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\importlib\metadata\__init__.py", line 991, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\importlib\metadata\__init__.py", line 964, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\importlib\metadata\__init__.py", line 561, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for six
+

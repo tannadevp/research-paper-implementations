@@ -1,0 +1,18 @@
+{"rounds": 50, "step": 10, "repeats": 2, "seed": 20261206, "width": 1.0, "floor": 1.0, "schedule_constant": 125.0, "p_plus": [0, 0.25, 0.5, 0.75, 1], "timestamp_utc": "20261206T120302221860Z", "dimension": 10, "horizons": [1, 10, 20, 30, 40, 50], "python": "3.11.0", "platform": "Windows", "machine": "AMD64", "packages": {"numpy": "2.4.6", "matplotlib": "3.11.2", "contourpy": "1.3.3", "cycler": "0.12.1", "fonttools": "4.68.0", "kiwisolver": "1.5.1", "packaging": "26.3", "pillow": "13.0.0", "pyparsing": "3.3.3", "python-dateutil": "4.0.0"}}
+Box oracle and scale minimization checks passed.
+p=0 trial=0 T=50 regret (FTL, FTPL, AdaFTPL)=[5.6974, 9.5241, 8.4174] rho_final=247.487 max_audit_error=7.11e-15
+p=0 trial=1 T=50 regret (FTL, FTPL, AdaFTPL)=[3.9011, 3.4105, 3.4165] rho_final=247.487 max_audit_error=7.11e-15
+p=0.25 trial=0 T=50 regret (FTL, FTPL, AdaFTPL)=[4.2734, 10.1686, 9.3035] rho_final=247.487 max_audit_error=3.55e-15
+p=0.25 trial=1 T=50 regret (FTL, FTPL, AdaFTPL)=[3.8961, 6.866, 5.795] rho_final=247.487 max_audit_error=7.11e-15
+p=0.5 trial=0 T=50 regret (FTL, FTPL, AdaFTPL)=[6.5851, 7.4703, 6.671] rho_final=247.487 max_audit_error=1.78e-15
+p=0.5 trial=1 T=50 regret (FTL, FTPL, AdaFTPL)=[4.8241, 4.0208, 3.4856] rho_final=247.487 max_audit_error=1.78e-15
+p=0.75 trial=0 T=50 regret (FTL, FTPL, AdaFTPL)=[4.7518, 12.3848, 16.3986] rho_final=111.803 max_audit_error=8.88e-16
+p=0.75 trial=1 T=50 regret (FTL, FTPL, AdaFTPL)=[6.1311, 6.482, 6.4962] rho_final=136.931 max_audit_error=8.88e-16
+p=1 trial=0 T=50 regret (FTL, FTPL, AdaFTPL)=[1.4265, 17.2481, 24.2793] rho_final=35.3553 max_audit_error=1.78e-15
+p=1 trial=1 T=50 regret (FTL, FTPL, AdaFTPL)=[1.5203, 18.4626, 6.1637] rho_final=1 max_audit_error=3.55e-15
+p=0 endpoint mean=[4.7993, 6.4673, 5.9169] SE=[0.8981, 3.0568, 2.5004] paired FTPL - AdaFTPL=0.5504 SE=0.5564
+p=0.25 endpoint mean=[4.0847, 8.5173, 7.5492] SE=[0.1886, 1.6513, 1.7542] paired FTPL - AdaFTPL=0.9680 SE=0.1029
+p=0.5 endpoint mean=[5.7046, 5.7455, 5.0783] SE=[0.8805, 1.7247, 1.5927] paired FTPL - AdaFTPL=0.6672 SE=0.1320
+p=0.75 endpoint mean=[5.4415, 9.4334, 11.4474] SE=[0.6897, 2.9514, 4.9512] paired FTPL - AdaFTPL=-2.0141 SE=1.9998
+p=1 endpoint mean=[1.4734, 17.8554, 15.2215] SE=[0.0469, 0.6072, 9.0578] paired FTPL - AdaFTPL=2.6339 SE=9.6651
+PASS: all hindsight audits and artifact generation completed.
