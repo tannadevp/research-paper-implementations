@@ -10,7 +10,7 @@ With the calibrated start, both compressed methods reached 10⁻⁴ at least onc
 
 The exact trajectories and crossing times only partially matched. The largest discrepancy was M4 at 300 workers, with a first mean crossing at 180 simulated seconds versus about 149 in the paper. The reported advantage applies to this synthetic, low-noise benchmark and its simulated communication clock.
 
-[Interactive report](index.html) · [Machine-readable results](results.json) · [Environment lock](uv.lock)
+[Interactive report](https://tannadevp.github.io/research-paper-implementations/Bidirectional%20Compression/) · [Machine-readable results](results.json) · [Environment lock](uv.lock)
 
 ## Open artifact
 
