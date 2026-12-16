@@ -1,6 +1,7 @@
 # DIVI conditioned diffusion reproduction
 
-I test the Table 2 claim for the 100-dimensional conditioned diffusion posterior from [Denoising Implicit Variational Inference](https://arxiv.org/abs/2610.24509). The [hackathon claim list](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/papers) asks whether DIVI scores highest among the variational methods, comes closest to SGLD, and has the shortest end-to-end training time.
+I tested the Table 2 claim for the 100-dimensional conditioned diffusion posterior from [Denoising Implicit Variational Inference](https://arxiv.org/abs/2610.24509).  
+Question: Whether DIVI scores highest among the variational methods, comes closest to SGLD, and has the shortest end-to-end training time?
 
 | Method | Paper ELM, mean ± SE | Training seconds | VI iterations |
 | --- | ---: | ---: | ---: |
