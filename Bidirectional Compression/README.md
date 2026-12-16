@@ -1,19 +1,12 @@
----
-title: Reproducing Bidirectional Compression
-sdk: static
-app_file: index.html
-tags:
-  - neurips
-  - reproducibility
----
-
 # Reproducing bidirectional compression
 
-Begunov and Tyurin, arXiv **2605.07795v2**. The [hackathon claim list](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/papers) targets the low-noise, zero-compute row of [Figure 5](https://arxiv.org/html/2605.07795v2#A8.SS1), for 50, 100, and 300 simulated workers. The reported comparison is whether both compressed methods approach an objective gap of 10⁻⁴ and beat tuned synchronous SGD by at least an order of magnitude at equal simulated time.
+Begunov and Tyurin, arXiv **2605.07795v2**.  
+Claim: Low-noise, zero-compute row of [Figure 5](https://arxiv.org/html/2605.07795v2#A8.SS1), for 50, 100, and 300 simulated workers. The reported comparison is whether both compressed methods approach an objective gap of 10⁻⁴ and beat tuned synchronous SGD by at least an order of magnitude at equal simulated time.
 
 ## Final verdict
 
-**Verified for the equal-time advantage in the target row of Figure 5.** With the calibrated start, both compressed methods reached 10⁻⁴ at least once in all eight seeds at each worker count. At the common endpoints, the synchronous SGD mean gap was at least 58 times the mean gap of either compressed method. The all-ones runs also reproduced the threshold advantage.
+**Verified for the equal-time advantage in the target row of Figure 5.**  
+With the calibrated start, both compressed methods reached 10⁻⁴ at least once in all eight seeds at each worker count. At the common endpoints, the synchronous SGD mean gap was at least 58 times the mean gap of either compressed method. The all-ones runs also reproduced the threshold advantage.
 
 The exact trajectories and crossing times only partially matched. The largest discrepancy was M4 at 300 workers, with a first mean crossing at 180 simulated seconds versus about 149 in the paper. The reported advantage applies to this synthetic, low-noise benchmark and its simulated communication clock.
 
@@ -58,8 +51,6 @@ $python = ".\.venv\Scripts\python.exe"
 & $python audit_results.py runs/local-primary runs/local-calibrated
 & $python -m http.server 8000
 ```
-
-Open `http://localhost:8000` to compare the runs and the digitized paper curves. Each run saves the configuration, every completed update, mean curves, a PNG, and threshold summaries. The archived runs also include the full command output. Use a new output directory when rerunning.
 
 ## Implementation and timing
 
