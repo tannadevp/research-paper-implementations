@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Paper Implementations · Tanu Singh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#172d29;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1120px,92%);margin:auto;padding-bottom:64px}
+header,nav,.meta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #becac2}
+a{color:#126450;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2{font:normal clamp(42px,6vw,78px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:50px 0 16px}
+h2{font-size:clamp(29px,3vw,38px);margin:16px 0 10px}
+p{color:#40534e;margin:0 0 22px}
+main>p{font-size:19px;max-width:65ch;margin-bottom:42px}
+article{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:4%;background:white;border:1px solid #d8dfd9;border-radius:14px;padding:clamp(18px,3vw,36px);margin:20px 0}
+.meta{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.06em;gap:12px}
+span{background:#fff1d9;color:#804a0d;padding:4px 8px;border-radius:4px}
+.verified{background:#dcf3e9;color:#155c47}
+nav a:first-child{background:#145844;color:white;padding:10px 17px;border-radius:7px;text-decoration:none;font-weight:600}
+nav a:first-child:hover{background:#093d30}
+img{display:block;width:100%;height:auto}
+@media(max-width:800px){article{grid-template-columns:1fr;gap:24px}h1{margin-top:34px}nav{gap:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Tanu Singh</strong><a href="https://github.com/tannadevp/research-paper-implementations">GitHub repository ↗</a></header>
+<h1>Research Paper Implementations</h1>
+<p>Three machine learning experiments revisited. Explore the original claims, compare the results, and see which implementation choices changed the outcome.</p>
+<article>
+<div>
+<div class="meta">01 / Figure 1 <span>Partial reproduction</span></div>
+<h2>Curvature-Adaptive FTPL</h2>
+<p>Fixed-scale FTPL reached 254.36 regret, close to the reported 255. The adaptive method’s result depended on a noise floor the paper left unspecified.</p>
+<nav aria-label="FTPL"><a href="FTPL%20for%20Online%20Optimization/">View report →</a><a href="https://arxiv.org/abs/2606.02948">Paper</a><a href="https://github.com/tannadevp/research-paper-implementations/tree/main/FTPL%20for%20Online%20Optimization">Code</a></nav>
+</div>
+<a href="FTPL%20for%20Online%20Optimization/runs/figure1/mean_regret.png"><img src="FTPL%20for%20Online%20Optimization/runs/figure1/mean_regret.png" alt="Enlarge the mean regret curves across five curvature settings"></a>
+</article>
+<article>
+<div>
+<div class="meta">02 / Figure 5 <span class="verified">Equal-time advantage verified</span></div>
+<h2>Bidirectional Compression</h2>
+<p>At equal simulated time, synchronous SGD’s mean objective gap was at least 58 times that of either compressed method in the calibrated low-noise runs.</p>
+<nav aria-label="Compression"><a href="Bidirectional%20Compression/">View report →</a><a href="https://arxiv.org/abs/2605.07795v2">Paper</a><a href="https://github.com/tannadevp/research-paper-implementations/tree/main/Bidirectional%20Compression">Code</a></nav>
+</div>
+<a href="Bidirectional%20Compression/runs/figure-calibrated/curves.png"><img src="Bidirectional%20Compression/runs/figure-calibrated/curves.png" alt="Enlarge convergence curves for 50, 100 and 300 workers"></a>
+</article>
+<article>
+<div>
+<div class="meta">03 / Table 2 <span>Single-seed match</span></div>
+<h2>Denoising Implicit Variational Inference</h2>
+<p>DIVI ranked first among five variational methods on the conditioned diffusion benchmark. The ranking matched for seed 42. Multi-seed results and isolated timings remain open.</p>
+<nav aria-label="DIVI"><a href="DIVI/">View report →</a><a href="https://arxiv.org/abs/2610.24509">Paper</a><a href="https://github.com/tannadevp/research-paper-implementations/tree/main/DIVI">Code</a></nav>
+</div>
+<a href="DIVI/elm-comparison.png"><img src="DIVI/elm-comparison.png" alt="Enlarge the comparison of published and reproduced ELM scores"></a>
+</article>
+</main>
+</body>
+</html>
